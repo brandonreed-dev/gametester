@@ -1,0 +1,52 @@
+{
+  "kind": "onnx",
+  "name": "mobilenetv4_quantized",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\mobilenetv4_quantized.onnx",
+  "size_mb": 3.7,
+  "ok": true,
+  "capabilities": [
+    "frame_classifier",
+    "image_encoder",
+    "onnx"
+  ],
+  "declared_capabilities": [
+    "frame_classifier",
+    "image_encoder",
+    "onnx"
+  ],
+  "inputs": [
+    {
+      "name": "pixel_values",
+      "shape": [
+        "batch_size",
+        "num_channels",
+        "height",
+        "width"
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "logits",
+      "shape": [
+        "batch_size",
+        1000
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 10.32,
+    "p95_ms": 10.46,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      1000
+    ]
+  ],
+  "finite": true
+}

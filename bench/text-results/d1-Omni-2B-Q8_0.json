@@ -1,0 +1,90 @@
+{
+  "kind": "text",
+  "name": "d1-Omni-2B-Q8_0",
+  "runtime": "http",
+  "started_at": "2026-11-20T14:29:38+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 0.0,
+    "actionable_rate": 0.0,
+    "scored_tasks": 4,
+    "correct_rate": 0.0,
+    "p50_ms": 1.43,
+    "p95_ms": 1.53,
+    "errors": 6
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 5.57,
+      "error": "ModelTransportError",
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "route_none",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 11.27,
+      "error": "ModelTransportError",
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "state_class",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": null,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 15.93,
+      "error": "ModelTransportError",
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "goal_pick",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 1.33,
+      "error": "ModelTransportError",
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "retry_choice",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": null,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 13.79,
+      "error": "ModelTransportError",
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "json_only",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 15.14,
+      "error": "ModelTransportError",
+      "reasoning_chars": 0,
+      "finish_reason": null
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "kind": "text",
+  "name": "LFM3-1.7B-Q8_0",
+  "runtime": "http",
+  "started_at": "2026-11-20T13:23:37+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 1.0,
+    "actionable_rate": 1.0,
+    "scored_tasks": 4,
+    "correct_rate": 1.0,
+    "p50_ms": 388.64,
+    "p95_ms": 406.31,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "{\n  \"action\": \"tap\",\n  \"confidence\": 0.95\n}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 1313.67,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "route_none",
+      "raw": "{\"action\": \"none\", \"confidence\": 1.0}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 1154.13,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "state_class",
+      "raw": "{\"state\": \"menu\", \"confidence\": 0.95}\nThe presence of a large 'CONTINUE' button and a small back arrow typically indicates the main menu screen where users can navigate between options or start gameplay. The back arrow suggests navigation within the menu, while the prominent CONTINUE button is commo",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 4535.82,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "goal_pick",
+      "raw": "{\n  \"goal\": \"collect 10 coins\",\n  \"reason\": \"The tutorial is finished and the player already has 4 coins. The next objective in the goal list is to collect a total of 10 coins, so we need to reach that target.\"\n}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 2584.51,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "retry_choice",
+      "raw": "{\"step\": \"backtrack\", \"confidence\": 0.95}\nThe last three taps did nothing and the screen hasn't changed, indicating input was not registered or the app is stuck in a loop without advancing state. Backtracking resets the current action context to retry from the previous valid position before re-sendi",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 2881.1,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "json_only",
+      "raw": "{\"ok\": true}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 369.02,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    }
+  ]
+}

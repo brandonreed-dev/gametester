@@ -1,0 +1,90 @@
+{
+  "kind": "text",
+  "name": "Tev1-4B",
+  "runtime": "http",
+  "started_at": "2026-11-20T14:31:35+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 0.8333,
+    "actionable_rate": 0.8333,
+    "scored_tasks": 4,
+    "correct_rate": 0.75,
+    "p50_ms": 1191.15,
+    "p95_ms": 1224.35,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "{\"action\": \"tap\", \"confidence\": 0.9}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 3388.42,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "route_none",
+      "raw": "{\"action\": \"none\", \"confidence\": 0.95}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 2835.72,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "state_class",
+      "raw": "{\"state\": \"menu\", \"confidence\": 0.9}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 2707.78,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "goal_pick",
+      "raw": "{\"goal\": \"collect 10 coins\", \"reason\": The player has 4 coins and needs to reach 10, which is a clear intermediate objective before attempting to reach level 3.\"}",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "unterminated_json",
+      "latency_ms": 5346.42,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "retry_choice",
+      "raw": "{\"step\": \"backtrack\", \"confidence\": 0.9}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 2629.53,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "json_only",
+      "raw": "{\"ok\": true}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 1154.27,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "kind": "onnx",
+  "name": "LibreYOLO9t",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\LibreYOLO9t.onnx",
+  "size_mb": 8.1,
+  "ok": true,
+  "capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "declared_capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "inputs": [
+    {
+      "name": "images",
+      "shape": [
+        "batch",
+        3,
+        640,
+        640
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "output",
+      "shape": [
+        "batch",
+        "Concatoutput_dim_1",
+        "Concatoutput_dim_2"
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 26.38,
+    "p95_ms": 28.05,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      84,
+      8400
+    ]
+  ],
+  "finite": true
+}

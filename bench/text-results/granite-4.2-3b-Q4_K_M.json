@@ -1,0 +1,90 @@
+{
+  "kind": "text",
+  "name": "granite-4.2-3b-Q4_K_M",
+  "runtime": "http",
+  "started_at": "2026-11-22T02:01:53+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 1.0,
+    "actionable_rate": 1.0,
+    "scored_tasks": 4,
+    "correct_rate": 1.0,
+    "p50_ms": 783.29,
+    "p95_ms": 800.51,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "{\n  \"action\": \"tap\",\n  \"confidence\": 0.95\n}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 1965.4,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "route_none",
+      "raw": "{\n  \"action\": \"none\",\n  \"confidence\": 0.95\n}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 1539.9,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "state_class",
+      "raw": "{\n  \"state\": \"dialog\",\n  \"confidence\": 0.9\n}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 1538.67,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "goal_pick",
+      "raw": "{\n  \"goal\": \"collect 10 coins\",\n  \"reason\": \"Player has 4 coins and tutorial is done; need to collect remaining coins to reach the 10-coin goal.\"\n}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 3243.14,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "retry_choice",
+      "raw": "{\n  \"step\": \"retry\",\n  \"confidence\": 0.8\n}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 1529.41,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "json_only",
+      "raw": "{\n  \"ok\": true\n}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 764.16,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    }
+  ]
+}

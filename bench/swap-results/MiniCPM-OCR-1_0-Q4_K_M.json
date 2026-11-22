@@ -1,0 +1,189 @@
+{
+  "kind": "swap",
+  "name": "MiniCPM-OCR-1_0-Q4_K_M",
+  "bootstrap": "Qwen2.5-0.5B-Instruct-IQ2_M",
+  "target": "MiniCPM-OCR-1_0-Q4_K_M",
+  "cold_load_s": 0.562,
+  "worst_swap_s": 4.266,
+  "by_alias": {
+    "MiniCPM-OCR-1_0-Q4_K_M": 4.266,
+    "Qwen2.5-0.5B-Instruct-IQ2_M": 0.734
+  },
+  "generations": [
+    {
+      "status": "swapped",
+      "requested": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "previous": null,
+      "bundle": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "generation": 1,
+      "elapsed_s": 0.562,
+      "phases": [
+        [
+          "quiesce",
+          0.0
+        ],
+        [
+          "load",
+          0.0
+        ],
+        [
+          "warmup",
+          0.562
+        ]
+      ],
+      "reason": "Qwen2.5-0.5B-Instruct-IQ2_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "MiniCPM-OCR-1_0-Q4_K_M",
+      "previous": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "bundle": "MiniCPM-OCR-1_0-Q4_K_M",
+      "generation": 2,
+      "elapsed_s": 4.266,
+      "phases": [
+        [
+          "quiesce",
+          0.063
+        ],
+        [
+          "load",
+          0.0
+        ],
+        [
+          "warmup",
+          4.203
+        ]
+      ],
+      "reason": "MiniCPM-OCR-1_0-Q4_K_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "previous": "MiniCPM-OCR-1_0-Q4_K_M",
+      "bundle": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "generation": 3,
+      "elapsed_s": 0.734,
+      "phases": [
+        [
+          "quiesce",
+          0.156
+        ],
+        [
+          "load",
+          0.0
+        ],
+        [
+          "warmup",
+          0.578
+        ]
+      ],
+      "reason": "Qwen2.5-0.5B-Instruct-IQ2_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "MiniCPM-OCR-1_0-Q4_K_M",
+      "previous": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "bundle": "MiniCPM-OCR-1_0-Q4_K_M",
+      "generation": 4,
+      "elapsed_s": 1.86,
+      "phases": [
+        [
+          "quiesce",
+          0.063
+        ],
+        [
+          "load",
+          0.015
+        ],
+        [
+          "warmup",
+          1.782
+        ]
+      ],
+      "reason": "MiniCPM-OCR-1_0-Q4_K_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "previous": "MiniCPM-OCR-1_0-Q4_K_M",
+      "bundle": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "generation": 5,
+      "elapsed_s": 0.703,
+      "phases": [
+        [
+          "quiesce",
+          0.109
+        ],
+        [
+          "load",
+          0.016
+        ],
+        [
+          "warmup",
+          0.578
+        ]
+      ],
+      "reason": "Qwen2.5-0.5B-Instruct-IQ2_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "MiniCPM-OCR-1_0-Q4_K_M",
+      "previous": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "bundle": "MiniCPM-OCR-1_0-Q4_K_M",
+      "generation": 6,
+      "elapsed_s": 1.765,
+      "phases": [
+        [
+          "quiesce",
+          0.047
+        ],
+        [
+          "load",
+          0.0
+        ],
+        [
+          "warmup",
+          1.703
+        ]
+      ],
+      "reason": "MiniCPM-OCR-1_0-Q4_K_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "previous": "MiniCPM-OCR-1_0-Q4_K_M",
+      "bundle": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "generation": 7,
+      "elapsed_s": 0.672,
+      "phases": [
+        [
+          "quiesce",
+          0.11
+        ],
+        [
+          "load",
+          0.0
+        ],
+        [
+          "warmup",
+          0.562
+        ]
+      ],
+      "reason": "Qwen2.5-0.5B-Instruct-IQ2_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    }
+  ]
+}

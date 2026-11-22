@@ -1,0 +1,78 @@
+{
+  "kind": "text",
+  "name": "Qwen2.5-0.5B-Instruct-IQ2_M",
+  "runtime": "http",
+  "started_at": "2026-11-20T03:57:51+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 1.0,
+    "actionable_rate": 1.0,
+    "scored_tasks": 4,
+    "correct_rate": 0.75,
+    "p50_ms": 83.26,
+    "p95_ms": 86.71,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "{\n  \"action\": \"none\",\n  \"confidence\": 0.5\n}",
+      "valid": true,
+      "actionable": true,
+      "correct": false,
+      "reason": "ok",
+      "latency_ms": 281.36,
+      "error": null
+    },
+    {
+      "id": "route_none",
+      "raw": "{\"action\": \"none\", \"confidence\": 1.0}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 284.0,
+      "error": null
+    },
+    {
+      "id": "state_class",
+      "raw": "{\n  \"state\": \"gameplay\",\n  \"confidence\": 0.8\n}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 269.89,
+      "error": null
+    },
+    {
+      "id": "goal_pick",
+      "raw": "{\"goal\": \"collect 10 coins\", \"reason\": \"The player has already collected 10 coins, and the next goal is to reach level 3.\"}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 441.91,
+      "error": null
+    },
+    {
+      "id": "retry_choice",
+      "raw": "{\"step\": \"backtrack\", \"confidence\": 0.8}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 232.75,
+      "error": null
+    },
+    {
+      "id": "json_only",
+      "raw": "{\"ok\": true}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 79.43,
+      "error": null
+    }
+  ]
+}

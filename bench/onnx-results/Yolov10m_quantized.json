@@ -1,0 +1,54 @@
+{
+  "kind": "onnx",
+  "name": "Yolov10m_quantized",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\Yolov10m_quantized.onnx",
+  "size_mb": 15.1,
+  "ok": true,
+  "capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "declared_capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "inputs": [
+    {
+      "name": "images",
+      "shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        1,
+        300,
+        6
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 179.77,
+    "p95_ms": 205.47,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      300,
+      6
+    ]
+  ],
+  "finite": true
+}

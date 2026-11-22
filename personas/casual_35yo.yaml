@@ -1,0 +1,49 @@
+# Persona: casual_35yo
+#
+# A lapsed mobile player returning to the game. Deliberate, moderately accurate,
+# reads UI text, rarely speed-runs, gives up after repeated failure.
+# All timing values are medians unless stated; the sampler uses the declared distribution.
+
+id: casual_35yo
+description: Casual adult player, familiar with mobile UI, not with this game.
+
+reaction:
+  distribution: lognormal
+  median_ms: 340
+  sigma: 0.42
+  simple_stimulus_ms: 230        # single obvious target
+  choice_penalty_ms: 55          # added per extra equally-likely option
+  attention_lapses: { probability_per_minute: 0.4, duration_ms: [1500, 4500] }
+
+motor:
+  tap_sigma_px: 9                # @1080p, scales with distance to target
+  speed_accuracy_k: 0.02         # extra px of error per px/ms of target speed
+  hold_ms: { median: 85, sigma: 18 }
+  pressure: { mean: 0.68, sigma: 0.09 }
+  overshoot_probability: 0.10
+  path_curvature: 0.18           # radians of bow per 100 px
+  stick_sigma: 0.05              # joystick precision, normalised
+  stick_update_hz: 28
+
+reading:
+  screen_transition_pause_ms: { median: 1100, sigma: 0.45 }
+  dialog_pause_ms: { median: 2200, sigma: 0.5 }
+  tooltip_probability: 0.55
+
+session:
+  apm_cap: 190
+  min_inter_tap_ms: 180
+  retry_after_failure: 2
+  rage_quit_after_failures: 5
+  idle_break: { probability_per_10_min: 0.35, duration_ms: [8000, 45000] }
+  background_probability_per_10_min: 0.08
+  exploration_bias: 0.35         # 0 = beeline to goal, 1 = wander
+
+errors:
+  misclick_probability: 0.03
+  wrong_control_probability: 0.02
+  double_tap_probability: 0.04
+
+notes:
+  - Use in `human` mode for UX validation, not for coverage runs.
+  - A failure under this persona is a finding about difficulty or clarity, not a defect.

@@ -1,0 +1,90 @@
+{
+  "kind": "text",
+  "name": "Ternary-Bonsai-2-2B-Q2_0",
+  "runtime": "http",
+  "started_at": "2026-11-20T14:28:22+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 1.0,
+    "actionable_rate": 1.0,
+    "scored_tasks": 4,
+    "correct_rate": 1.0,
+    "p50_ms": 340.69,
+    "p95_ms": 350.38,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "{\"action\": \"tap\", \"confidence\": 0.95}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 1018.92,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "route_none",
+      "raw": "{\"action\": \"none\", \"confidence\": 0.9}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 760.56,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "state_class",
+      "raw": "{\"state\": \"menu\", \"confidence\": 0.9}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 799.11,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "goal_pick",
+      "raw": "{\"goal\": \"collect 10 coins\", \"reason\": \"Player currently has 4 coins, needs 6 more to reach the 10 coin goal.\"}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 1438.31,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "retry_choice",
+      "raw": "{\"step\": \"retry\", \"confidence\": 0.8}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 772.61,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "json_only",
+      "raw": "{\"ok\": true}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 329.92,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    }
+  ]
+}

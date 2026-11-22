@@ -1,0 +1,248 @@
+{
+  "kind": "onnx",
+  "name": "bobby-control-detector",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\bobby-control-detector.onnx",
+  "size_mb": 76.9,
+  "ok": true,
+  "capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "declared_capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "inputs": [
+    {
+      "name": "pixel_values",
+      "shape": [
+        1,
+        3,
+        544,
+        1024
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "logits",
+      "shape": [
+        1,
+        300,
+        1
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "pred_boxes",
+      "shape": [
+        1,
+        300,
+        4
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "onnx::MatMul_3209",
+      "shape": [
+        1,
+        300,
+        256
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "3247",
+      "shape": [
+        1,
+        3,
+        300,
+        256
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "onnx::Gather_3261",
+      "shape": [
+        1,
+        3,
+        300,
+        1
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "onnx::Gather_3254",
+      "shape": [
+        1,
+        3,
+        300,
+        4
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "input.332",
+      "shape": [
+        1,
+        256,
+        68,
+        128
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "input.424",
+      "shape": [
+        1,
+        256,
+        34,
+        64
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "input.516",
+      "shape": [
+        1,
+        256,
+        17,
+        32
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "reference_points_unact",
+      "shape": [
+        1,
+        300,
+        4
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "2303",
+      "shape": [
+        1,
+        300,
+        1
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "2283",
+      "shape": [
+        1,
+        300,
+        4
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "onnx::ReduceMax_2242",
+      "shape": [
+        1,
+        11424,
+        1
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "onnx::GatherElements_2254",
+      "shape": [
+        1,
+        11424,
+        4
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 175.29,
+    "p95_ms": 177.84,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      300,
+      1
+    ],
+    [
+      1,
+      300,
+      4
+    ],
+    [
+      1,
+      300,
+      256
+    ],
+    [
+      1,
+      3,
+      300,
+      256
+    ],
+    [
+      1,
+      3,
+      300,
+      1
+    ],
+    [
+      1,
+      3,
+      300,
+      4
+    ],
+    [
+      1,
+      256,
+      68,
+      128
+    ],
+    [
+      1,
+      256,
+      34,
+      64
+    ],
+    [
+      1,
+      256,
+      17,
+      32
+    ],
+    [
+      1,
+      300,
+      4
+    ],
+    [
+      1,
+      300,
+      1
+    ],
+    [
+      1,
+      300,
+      4
+    ],
+    [
+      1,
+      11424,
+      1
+    ],
+    [
+      1,
+      11424,
+      4
+    ]
+  ],
+  "finite": true
+}

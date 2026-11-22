@@ -1,0 +1,90 @@
+{
+  "kind": "text",
+  "name": "LFM3-Omni-2B-Q4_K_M",
+  "runtime": "http",
+  "started_at": "2026-11-20T14:28:50+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 1.0,
+    "actionable_rate": 1.0,
+    "scored_tasks": 4,
+    "correct_rate": 1.0,
+    "p50_ms": 318.6,
+    "p95_ms": 326.49,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "{\"action\": \"tap\", \"confidence\": 0.9}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 880.64,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "route_none",
+      "raw": "{\"action\": \"none\", \"confidence\": 0.1}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 660.47,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "state_class",
+      "raw": "{\"state\": \"menu\", \"confidence\": 0.95}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 676.43,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "goal_pick",
+      "raw": "{\"goal\": \"collect 10 coins\", \"reason\": \"The tutorial is done and the player has 4 coins, so the next goal is to collect 10 coins.\"}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 1440.91,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "retry_choice",
+      "raw": "{\"step\": \"retry\", \"confidence\": 0.9}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 694.27,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "json_only",
+      "raw": "{\"ok\": true}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 309.83,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    }
+  ]
+}

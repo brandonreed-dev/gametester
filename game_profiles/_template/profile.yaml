@@ -1,0 +1,108 @@
+# Game profile template — copy to game_profiles/<your-game>/profile.yaml
+#
+# A profile tells the tester what this game *is*: where it runs, how it is controlled,
+# which screens exist, what "done" means, and which invariants must hold.
+
+id: mygame
+name: My Game
+version: 0.1.0
+
+engine: unity              # unity | unreal | custom
+engine_version: "6000.3"
+abi: x86_64                # x86_64 | arm64 | universal
+
+builds:
+  instrumented: builds/mygame-test.apk      # variant A/B
+  release:      builds/mygame-release.apk   # variant C
+  package_id:   com.example.mygame
+  data_obb:     null
+
+targets:
+  avd_x86_64:        { validated: false }   # set true only after the smoke gate passes
+  avd_arm_translation: { validated: false, timing_assertions: false }
+  physical_scrcpy:   { validated: false, serial: null }
+
+control_scheme: input.yaml
+handbook: handbook.md
+
+# Screens the tester should recognise. Names must match telemetry `scene`/`ui.screen`
+# when available; vision aliases are used in blackbox mode.
+screens:
+  - { id: boot,       aliases: ["loading", "logo"], terminal: false }
+  - { id: main_menu,  aliases: ["play", "start screen"], terminal: false }
+  - { id: tutorial,   aliases: ["tutorial prompt", "tap to move"], terminal: false }
+  - { id: level_hud,  aliases: ["hud", "gameplay"], terminal: false }
+  - { id: pause,      aliases: ["paused", "resume"], terminal: false }
+  - { id: results,    aliases: ["level complete", "victory"], terminal: false }
+  - { id: error,      aliases: ["connection lost", "retry"], terminal: true }
+
+# Goal graph. Each goal is verified by vision, telemetry event, or an assert message.
+goals:
+  - id: reach_menu
+    description: Launch the game and reach the main menu
+    verify: {screen: main_menu}
+    timeout: 3m
+    retries: 2
+
+  - id: finish_tutorial
+    description: Complete the tutorial
+    verify: {vision: "tutorial complete banner OR level HUD", screen: level_hud}
+    timeout: 12m
+    retries: 2
+    depends_on: [reach_menu]
+
+  - id: clear_level_1
+    description: Clear the first level
+    verify: {event: level_complete, level: level_01}
+    timeout: 20m
+    retries: 3
+    depends_on: [finish_tutorial]
+
+  - id: reach_credits
+    description: Play through to the ending
+    verify: {screen: credits}
+    timeout: 180m
+    retries: 1
+    depends_on: [clear_level_1]
+    mode: optimal             # coverage runs use optimal; UX runs use human
+
+# Invariants and checks (in addition to the global defaults in the test DSL).
+checks:
+  - id: no_crash
+    type: invariant
+    spec: {watch: logcat, patterns: [FATAL EXCEPTION, ANR in]}
+  - id: progress_within_20s
+    type: invariant
+    spec: {no_state_change_timeout_s: 20}
+  - id: hud_readable
+    type: visual
+    spec: {golden: goldens/hud_1080x2400.png, tolerance: 0.03, region: [0, 0, 1080, 220]}
+  - id: frame_budget
+    type: perf
+    spec: {metric: frame_time_p95_ms, max: 22}
+  - id: gold_never_negative
+    type: telemetry
+    spec: {assert_id: gold_never_negative}
+
+coverage:
+  # Feature checklist from the handbook; each item must be evidenced.
+  features:
+    - tutorial
+    - first_purchase_flow      # sandbox only
+    - settings_menu
+    - pause_resume
+    - background_resume
+    - low_battery_state
+    - network_loss_recovery
+  target_node_coverage: 0.75
+
+calibration:
+  clock: calibration/clock.json
+  latency: calibration/latency.json
+  input: calibration/input.json
+
+artifacts:
+  video: true
+  keyframes: on_defect
+  telemetry: true
+  perfetto: on_defect

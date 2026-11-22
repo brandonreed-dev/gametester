@@ -1,0 +1,68 @@
+{
+  "kind": "onnx",
+  "name": "rfdetr_nano_quantized",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\rfdetr_nano_quantized.onnx",
+  "size_mb": 27.5,
+  "ok": true,
+  "capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "declared_capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "inputs": [
+    {
+      "name": "pixel_values",
+      "shape": [
+        "batch_size",
+        3,
+        "height",
+        "width"
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pred_boxes",
+      "shape": [
+        "Concatpred_boxes_dim_0",
+        300,
+        4
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "logits",
+      "shape": [
+        "Addlogits_dim_0",
+        300,
+        91
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 288.86,
+    "p95_ms": 308.98,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      300,
+      4
+    ],
+    [
+      1,
+      300,
+      91
+    ]
+  ],
+  "finite": true
+}

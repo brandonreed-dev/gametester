@@ -1,0 +1,41 @@
+# Run DSL template — copy to runs/<name>.yaml
+#
+# Validated by `testerd run-spec check <file>` before anything starts (FR-6.2).
+# Durations accept ms, s, m and h; a bare number is milliseconds.
+
+profile: game_profiles/_template/profile.yaml
+target: avd_x86_64
+mode: dry_run                 # dry_run | instrumented | blind | shadow
+engine: null                  # unity | unreal | custom | null (release APK)
+persona: casual_35yo
+control_scheme: dual_stick
+
+goals:
+  - id: finish_tutorial
+    description: Complete the tutorial
+    verify: {event: tutorial_complete}
+    timeout: 12m
+    retries: 2
+  - id: clear_level_1
+    description: Reach the level 1 results screen
+    timeout: 20m
+    children:
+      - id: reach_level
+        description: Leave the tutorial and spawn into level 1
+        verify: {vision: level_1_hud}
+        timeout: 5m
+      - id: complete_level
+        description: Finish level 1
+        verify: {event: level_complete, level: level_01}
+        timeout: 20m
+
+checks:
+  - crash_free: {watch: logcat, patterns: [FATAL EXCEPTION, ANR in]}
+  - perf: {metric: frame_time_p95_ms, max: 22}
+  - invariant: {no_state_change_timeout_s: 20}
+  - visual: {golden: goldens/level_01_hud.png, tolerance: 0.02}
+
+artifacts:
+  video: true
+  keyframes: on_defect
+  telemetry: true

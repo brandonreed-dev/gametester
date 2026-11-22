@@ -1,0 +1,122 @@
+{
+  "kind": "ocr",
+  "name": "KORMo-VL_KORMo-Web-4B-Q4_K_M-ui",
+  "runtime": "http",
+  "corpus": "out\\ui-ocr-subset",
+  "started_at": "2026-11-22T02:14:57+00:00",
+  "metrics": {
+    "items": 8,
+    "exact_rate": 0.625,
+    "mean_cer": 0.375,
+    "line_recall": 0.625,
+    "p50_ms": 3577.92,
+    "p95_ms": 3622.89,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "menu-easy-0",
+      "expected": [
+        "GAME TESTER"
+      ],
+      "actual": "GAME TESTER",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 7704.59,
+      "error": null
+    },
+    {
+      "id": "menu-easy-1",
+      "expected": [
+        "PLAY",
+        "SETTINGS",
+        "QUIT"
+      ],
+      "actual": "",
+      "exact": false,
+      "cer": 1.0,
+      "line_recall": 0.0,
+      "latency_ms": 9963.11,
+      "error": null
+    },
+    {
+      "id": "menu-medium-0",
+      "expected": [
+        "GAME TESTER"
+      ],
+      "actual": "GAME TESTER",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 5768.67,
+      "error": null
+    },
+    {
+      "id": "menu-medium-1",
+      "expected": [
+        "PLAY",
+        "SETTINGS",
+        "QUIT"
+      ],
+      "actual": "",
+      "exact": false,
+      "cer": 1.0,
+      "line_recall": 0.0,
+      "latency_ms": 4955.43,
+      "error": null
+    },
+    {
+      "id": "menu-hard-0",
+      "expected": [
+        "GAME TESTER"
+      ],
+      "actual": "GAME TESTER",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 6605.08,
+      "error": null
+    },
+    {
+      "id": "menu-hard-1",
+      "expected": [
+        "PLAY",
+        "SETTINGS",
+        "QUIT"
+      ],
+      "actual": "",
+      "exact": false,
+      "cer": 1.0,
+      "line_recall": 0.0,
+      "latency_ms": 10403.05,
+      "error": null
+    },
+    {
+      "id": "hud-easy-0",
+      "expected": [
+        "HEALTH 87",
+        "AMMO 24",
+        "SCORE 1250"
+      ],
+      "actual": "HEALTH 87\nAMMO 24\nSCORE 1250",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 8706.99,
+      "error": null
+    },
+    {
+      "id": "hud-easy-1",
+      "expected": [
+        "TAP TO CONTINUE"
+      ],
+      "actual": "TAP TO CONTINUE",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 3527.96,
+      "error": null
+    }
+  ]
+}

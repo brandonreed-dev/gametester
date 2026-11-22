@@ -1,0 +1,48 @@
+# Persona: first_timer
+#
+# Never played a mobile game of this genre. Slow to orient, misses affordances,
+# taps the wrong things, but is highly persistent.
+
+id: first_timer
+description: New player with no genre literacy; measures onboarding quality.
+
+reaction:
+  distribution: lognormal
+  median_ms: 460
+  sigma: 0.5
+  simple_stimulus_ms: 300
+  choice_penalty_ms: 90
+  attention_lapses: { probability_per_minute: 0.8, duration_ms: [2000, 6000] }
+
+motor:
+  tap_sigma_px: 16
+  speed_accuracy_k: 0.03
+  hold_ms: { median: 110, sigma: 30 }
+  pressure: { mean: 0.72, sigma: 0.12 }
+  overshoot_probability: 0.18
+  path_curvature: 0.28
+  stick_sigma: 0.09
+  stick_update_hz: 22
+
+reading:
+  screen_transition_pause_ms: { median: 1900, sigma: 0.55 }
+  dialog_pause_ms: { median: 3400, sigma: 0.6 }
+  tooltip_probability: 0.85
+
+session:
+  apm_cap: 120
+  min_inter_tap_ms: 280
+  retry_after_failure: 4
+  rage_quit_after_failures: 9
+  idle_break: { probability_per_10_min: 0.6, duration_ms: [15000, 90000] }
+  background_probability_per_10_min: 0.15
+  exploration_bias: 0.6
+
+errors:
+  misclick_probability: 0.09
+  wrong_control_probability: 0.07
+  double_tap_probability: 0.08
+
+notes:
+  - Best persona for tutorial and first-session funnel testing.
+  - High error rate is intentional; do not "fix" it by tightening thresholds.

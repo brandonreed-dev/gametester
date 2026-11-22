@@ -1,0 +1,29 @@
+{
+  "name": "com.gametester.telemetry",
+  "version": "0.1.0",
+  "displayName": "GameTester Telemetry",
+  "description": "Telemetry bridge for the GameTester Android test harness. Emits protocol v1 messages (state, perf, events, marks, input echo, asserts) over UDP/TCP to the host.",
+  "unity": "2021.3",
+  "author": {
+    "name": "GameTester"
+  },
+  "keywords": [
+    "testing",
+    "telemetry",
+    "automation",
+    "qa"
+  ],
+  "samples": [
+    {
+      "displayName": "Minimal Setup",
+      "description": "A drop-in IStateProvider that reports player, entity and UI state.",
+      "path": "Samples~/MinimalSetup"
+    },
+    {
+      "displayName": "Conformance Scene",
+      "description": "Known-signal scene for the host conformance suite: moving target, orbiter, flash, tap marks.",
+      "path": "Samples~/Conformance"
+    }
+  ],
+  "dependencies": {}
+}

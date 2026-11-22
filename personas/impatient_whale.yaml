@@ -1,0 +1,49 @@
+# Persona: impatient_whale
+#
+# High-spend, low-patience. Skips text, taps fast, abandons flows quickly,
+# and is likely to hit monetisation surfaces. Use to stress purchase funnels
+# (with a test account) and to catch "skipped the tutorial" state bugs.
+
+id: impatient_whale
+description: Paying player with low tolerance for friction.
+
+reaction:
+  distribution: lognormal
+  median_ms: 250
+  sigma: 0.35
+  simple_stimulus_ms: 190
+  choice_penalty_ms: 30
+  attention_lapses: { probability_per_minute: 0.25, duration_ms: [1000, 2500] }
+
+motor:
+  tap_sigma_px: 7
+  speed_accuracy_k: 0.015
+  hold_ms: { median: 48, sigma: 9 }
+  pressure: { mean: 0.82, sigma: 0.07 }
+  overshoot_probability: 0.07
+  path_curvature: 0.12
+  stick_sigma: 0.035
+  stick_update_hz: 38
+
+reading:
+  screen_transition_pause_ms: { median: 280, sigma: 0.4 }
+  dialog_pause_ms: { median: 400, sigma: 0.5 }
+  tooltip_probability: 0.0
+
+session:
+  apm_cap: 380
+  min_inter_tap_ms: 65
+  retry_after_failure: 1
+  rage_quit_after_failures: 2
+  idle_break: { probability_per_10_min: 0.1, duration_ms: [4000, 15000] }
+  background_probability_per_10_min: 0.05
+  exploration_bias: 0.15
+
+errors:
+  misclick_probability: 0.02
+  wrong_control_probability: 0.015
+  double_tap_probability: 0.12      # repeated taps when nothing happens
+
+notes:
+  - Double-tap rate is intentional: it surfaces missing input debouncing.
+  - Monetisation surfaces must be mocked or sandboxed; see SPEC §11.

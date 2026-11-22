@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gametester"
+version = "0.1.0"
+description = "Local-first Android game testing harness (P0: device bridge)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "grpcio>=1.60",
+    "protobuf>=4.25",
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "grpcio-tools>=1.60",
+]
+
+[project.scripts]
+testerd = "testerd.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "services"}
+
+[tool.setuptools.packages.find]
+where = ["services"]
+include = ["testerd*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["services"]
+addopts = "-q"

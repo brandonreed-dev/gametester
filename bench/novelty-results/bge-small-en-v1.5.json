@@ -1,0 +1,290 @@
+{
+  "kind": "novelty",
+  "name": "bge",
+  "threshold": 0.8,
+  "margin_floor": 0.02,
+  "metrics": {
+    "known_queries": 18,
+    "novel_queries": 9,
+    "match_rate": 0.9444,
+    "novelty_precision": 0.9,
+    "novelty_recall": 1.0,
+    "mean_margin": 0.1029,
+    "p50_ms": 2.5,
+    "p95_ms": 3.5,
+    "verdict": "scored",
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "main_menu/2",
+      "expected": "main_menu",
+      "matched": "main_menu",
+      "score": 0.8834,
+      "margin": 0.1032,
+      "known": true,
+      "latency_ms": 2.29,
+      "error": null
+    },
+    {
+      "id": "main_menu/3",
+      "expected": "main_menu",
+      "matched": null,
+      "score": 0.7496,
+      "margin": 0.0072,
+      "known": false,
+      "latency_ms": 2.33,
+      "error": null
+    },
+    {
+      "id": "hud_gameplay/2",
+      "expected": "hud_gameplay",
+      "matched": "hud_gameplay",
+      "score": 0.9198,
+      "margin": 0.0797,
+      "known": true,
+      "latency_ms": 3.5,
+      "error": null
+    },
+    {
+      "id": "hud_gameplay/3",
+      "expected": "hud_gameplay",
+      "matched": "hud_gameplay",
+      "score": 0.8736,
+      "margin": 0.0804,
+      "known": true,
+      "latency_ms": 3.14,
+      "error": null
+    },
+    {
+      "id": "pause_menu/2",
+      "expected": "pause_menu",
+      "matched": "pause_menu",
+      "score": 0.8942,
+      "margin": 0.0767,
+      "known": true,
+      "latency_ms": 2.83,
+      "error": null
+    },
+    {
+      "id": "pause_menu/3",
+      "expected": "pause_menu",
+      "matched": "pause_menu",
+      "score": 0.8535,
+      "margin": 0.1453,
+      "known": true,
+      "latency_ms": 2.85,
+      "error": null
+    },
+    {
+      "id": "shop/2",
+      "expected": "shop",
+      "matched": "shop",
+      "score": 0.8773,
+      "margin": 0.1091,
+      "known": true,
+      "latency_ms": 2.65,
+      "error": null
+    },
+    {
+      "id": "shop/3",
+      "expected": "shop",
+      "matched": "shop",
+      "score": 0.8072,
+      "margin": 0.1412,
+      "known": true,
+      "latency_ms": 2.35,
+      "error": null
+    },
+    {
+      "id": "inventory/2",
+      "expected": "inventory",
+      "matched": "inventory",
+      "score": 0.8574,
+      "margin": 0.1451,
+      "known": true,
+      "latency_ms": 2.47,
+      "error": null
+    },
+    {
+      "id": "inventory/3",
+      "expected": "inventory",
+      "matched": "inventory",
+      "score": 0.909,
+      "margin": 0.1356,
+      "known": true,
+      "latency_ms": 2.46,
+      "error": null
+    },
+    {
+      "id": "dialog/2",
+      "expected": "dialog",
+      "matched": "dialog",
+      "score": 0.888,
+      "margin": 0.2143,
+      "known": true,
+      "latency_ms": 2.59,
+      "error": null
+    },
+    {
+      "id": "dialog/3",
+      "expected": "dialog",
+      "matched": "dialog",
+      "score": 0.8642,
+      "margin": 0.1809,
+      "known": true,
+      "latency_ms": 2.28,
+      "error": null
+    },
+    {
+      "id": "map_screen/2",
+      "expected": "map_screen",
+      "matched": "map_screen",
+      "score": 0.8662,
+      "margin": 0.1291,
+      "known": true,
+      "latency_ms": 2.36,
+      "error": null
+    },
+    {
+      "id": "map_screen/3",
+      "expected": "map_screen",
+      "matched": "map_screen",
+      "score": 0.8681,
+      "margin": 0.1606,
+      "known": true,
+      "latency_ms": 2.21,
+      "error": null
+    },
+    {
+      "id": "level_complete/2",
+      "expected": "level_complete",
+      "matched": "level_complete",
+      "score": 0.8212,
+      "margin": 0.1134,
+      "known": true,
+      "latency_ms": 2.48,
+      "error": null
+    },
+    {
+      "id": "level_complete/3",
+      "expected": "level_complete",
+      "matched": "level_complete",
+      "score": 0.8803,
+      "margin": 0.2253,
+      "known": true,
+      "latency_ms": 2.5,
+      "error": null
+    },
+    {
+      "id": "hud_critical/2",
+      "expected": "hud_critical",
+      "matched": "hud_critical",
+      "score": 0.8882,
+      "margin": 0.0275,
+      "known": true,
+      "latency_ms": 2.39,
+      "error": null
+    },
+    {
+      "id": "hud_critical/3",
+      "expected": "hud_critical",
+      "matched": "hud_critical",
+      "score": 0.8704,
+      "margin": 0.1354,
+      "known": true,
+      "latency_ms": 3.08,
+      "error": null
+    },
+    {
+      "id": "novel/settings/0",
+      "expected": null,
+      "matched": null,
+      "score": 0.7505,
+      "margin": 0.0431,
+      "known": false,
+      "latency_ms": 4.18,
+      "error": null
+    },
+    {
+      "id": "novel/settings/1",
+      "expected": null,
+      "matched": null,
+      "score": 0.7455,
+      "margin": 0.0514,
+      "known": false,
+      "latency_ms": 3.28,
+      "error": null
+    },
+    {
+      "id": "novel/settings/2",
+      "expected": null,
+      "matched": null,
+      "score": 0.7082,
+      "margin": 0.0146,
+      "known": false,
+      "latency_ms": 2.77,
+      "error": null
+    },
+    {
+      "id": "novel/credits/0",
+      "expected": null,
+      "matched": null,
+      "score": 0.6944,
+      "margin": 0.0263,
+      "known": false,
+      "latency_ms": 2.66,
+      "error": null
+    },
+    {
+      "id": "novel/credits/1",
+      "expected": null,
+      "matched": null,
+      "score": 0.6537,
+      "margin": 0.0542,
+      "known": false,
+      "latency_ms": 2.33,
+      "error": null
+    },
+    {
+      "id": "novel/credits/2",
+      "expected": null,
+      "matched": null,
+      "score": 0.785,
+      "margin": 0.0473,
+      "known": false,
+      "latency_ms": 2.09,
+      "error": null
+    },
+    {
+      "id": "novel/leaderboard/0",
+      "expected": null,
+      "matched": null,
+      "score": 0.7609,
+      "margin": 0.1598,
+      "known": false,
+      "latency_ms": 2.22,
+      "error": null
+    },
+    {
+      "id": "novel/leaderboard/1",
+      "expected": null,
+      "matched": null,
+      "score": 0.7624,
+      "margin": 0.093,
+      "known": false,
+      "latency_ms": 2.61,
+      "error": null
+    },
+    {
+      "id": "novel/leaderboard/2",
+      "expected": null,
+      "matched": null,
+      "score": 0.6464,
+      "margin": 0.0776,
+      "known": false,
+      "latency_ms": 2.54,
+      "error": null
+    }
+  ]
+}

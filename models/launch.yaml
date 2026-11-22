@@ -1,0 +1,11 @@
+# Per-model llama-server flags, applied only when that bundle is launched (ADR-039).
+# Every entry here is a measured model that cannot be used without it.
+Julia-1-Q8_0:
+  - --override-kv
+  - tokenizer.ggml.metaspace.prepend_scheme=str:never
+LFM3-1.7B-Q8_0:
+  - --reasoning-budget
+  - "0"
+granite-4.2-3b-Q4_K_M:
+  - --reasoning-budget
+  - "0"

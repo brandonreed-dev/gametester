@@ -1,0 +1,189 @@
+{
+  "kind": "swap",
+  "name": "Qwen3.8-4B-Q4_K_M",
+  "bootstrap": "Qwen2.5-0.5B-Instruct-IQ2_M",
+  "target": "Qwen3.8-4B-Q4_K_M",
+  "cold_load_s": 0.578,
+  "worst_swap_s": 4.547,
+  "by_alias": {
+    "Qwen3.8-4B-Q4_K_M": 4.547,
+    "Qwen2.5-0.5B-Instruct-IQ2_M": 1.094
+  },
+  "generations": [
+    {
+      "status": "swapped",
+      "requested": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "previous": null,
+      "bundle": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "generation": 1,
+      "elapsed_s": 0.578,
+      "phases": [
+        [
+          "quiesce",
+          0.0
+        ],
+        [
+          "load",
+          0.016
+        ],
+        [
+          "warmup",
+          0.562
+        ]
+      ],
+      "reason": "Qwen2.5-0.5B-Instruct-IQ2_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "Qwen3.8-4B-Q4_K_M",
+      "previous": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "bundle": "Qwen3.8-4B-Q4_K_M",
+      "generation": 2,
+      "elapsed_s": 4.547,
+      "phases": [
+        [
+          "quiesce",
+          0.063
+        ],
+        [
+          "load",
+          0.0
+        ],
+        [
+          "warmup",
+          4.468
+        ]
+      ],
+      "reason": "Qwen3.8-4B-Q4_K_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "previous": "Qwen3.8-4B-Q4_K_M",
+      "bundle": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "generation": 3,
+      "elapsed_s": 1.015,
+      "phases": [
+        [
+          "quiesce",
+          0.39
+        ],
+        [
+          "load",
+          0.0
+        ],
+        [
+          "warmup",
+          0.625
+        ]
+      ],
+      "reason": "Qwen2.5-0.5B-Instruct-IQ2_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "Qwen3.8-4B-Q4_K_M",
+      "previous": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "bundle": "Qwen3.8-4B-Q4_K_M",
+      "generation": 4,
+      "elapsed_s": 3.391,
+      "phases": [
+        [
+          "quiesce",
+          0.047
+        ],
+        [
+          "load",
+          0.0
+        ],
+        [
+          "warmup",
+          3.328
+        ]
+      ],
+      "reason": "Qwen3.8-4B-Q4_K_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "previous": "Qwen3.8-4B-Q4_K_M",
+      "bundle": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "generation": 5,
+      "elapsed_s": 1.094,
+      "phases": [
+        [
+          "quiesce",
+          0.469
+        ],
+        [
+          "load",
+          0.015
+        ],
+        [
+          "warmup",
+          0.61
+        ]
+      ],
+      "reason": "Qwen2.5-0.5B-Instruct-IQ2_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "Qwen3.8-4B-Q4_K_M",
+      "previous": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "bundle": "Qwen3.8-4B-Q4_K_M",
+      "generation": 6,
+      "elapsed_s": 3.25,
+      "phases": [
+        [
+          "quiesce",
+          0.031
+        ],
+        [
+          "load",
+          0.015
+        ],
+        [
+          "warmup",
+          3.204
+        ]
+      ],
+      "reason": "Qwen3.8-4B-Q4_K_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    },
+    {
+      "status": "swapped",
+      "requested": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "previous": "Qwen3.8-4B-Q4_K_M",
+      "bundle": "Qwen2.5-0.5B-Instruct-IQ2_M",
+      "generation": 7,
+      "elapsed_s": 1.062,
+      "phases": [
+        [
+          "quiesce",
+          0.453
+        ],
+        [
+          "load",
+          0.0
+        ],
+        [
+          "warmup",
+          0.609
+        ]
+      ],
+      "reason": "Qwen2.5-0.5B-Instruct-IQ2_M is serving",
+      "budget_s": 5.0,
+      "within_budget": true
+    }
+  ]
+}

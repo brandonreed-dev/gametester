@@ -1,0 +1,66 @@
+{
+  "kind": "onnx",
+  "name": "nomic-embed-vision-v1.5_q4",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\nomic-embed-vision-v1.5_q4.onnx",
+  "size_mb": 59.1,
+  "ok": true,
+  "capabilities": [
+    "image_encoder",
+    "onnx"
+  ],
+  "declared_capabilities": [
+    "image_encoder",
+    "onnx"
+  ],
+  "inputs": [
+    {
+      "name": "pixel_values",
+      "shape": [
+        "batch_size",
+        3,
+        224,
+        224
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "last_hidden_state",
+      "shape": [
+        "batch_size",
+        197,
+        768
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "onnx::Shape_3605",
+      "shape": [
+        "batch_size",
+        197,
+        768
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 86.33,
+    "p95_ms": 89.31,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      197,
+      768
+    ],
+    [
+      1,
+      197,
+      768
+    ]
+  ],
+  "finite": true
+}

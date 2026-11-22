@@ -1,0 +1,66 @@
+{
+  "kind": "onnx",
+  "name": "bert-tiny",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\bert-tiny.onnx",
+  "size_mb": 16.7,
+  "ok": true,
+  "capabilities": [
+    "onnx",
+    "text_encoder"
+  ],
+  "declared_capabilities": [
+    "onnx",
+    "text_encoder"
+  ],
+  "inputs": [
+    {
+      "name": "input_ids",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    },
+    {
+      "name": "attention_mask",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    },
+    {
+      "name": "token_type_ids",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "last_hidden_state",
+      "shape": [
+        "batch_size",
+        "sequence_length",
+        128
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 0.29,
+    "p95_ms": 0.57,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      32,
+      128
+    ]
+  ],
+  "finite": true
+}

@@ -1,0 +1,72 @@
+{
+  "kind": "ocr",
+  "name": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+  "runtime": "http",
+  "corpus": "out\\ocr-corpus",
+  "started_at": "2026-11-20T15:14:00+00:00",
+  "metrics": {
+    "items": 4,
+    "exact_rate": 0.25,
+    "mean_cer": 1.2159,
+    "line_recall": 0.9167,
+    "p50_ms": 8110.98,
+    "p95_ms": 8111.57,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "hud",
+      "expected": [
+        "LEVEL 3",
+        "SCORE 1250",
+        "HEALTH 87"
+      ],
+      "actual": "`LEVEL 3 SCORE 1250 HEALTH 87",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 8486.08,
+      "error": null
+    },
+    {
+      "id": "pause",
+      "expected": [
+        "PAUSED",
+        "RESUME",
+        "SETTINGS"
+      ],
+      "actual": "\"PAUSED\" and \"RESUME\" in white font on a black background.",
+      "exact": false,
+      "cer": 1.5909,
+      "line_recall": 0.6667,
+      "latency_ms": 8164.81,
+      "error": null
+    },
+    {
+      "id": "collect",
+      "expected": [
+        "COINS 12/20",
+        "TIME 01:45"
+      ],
+      "actual": "'COINS 12/20 TIME 01:45' in white font on a black background.",
+      "exact": false,
+      "cer": 1.6364,
+      "line_recall": 1.0,
+      "latency_ms": 8154.09,
+      "error": null
+    },
+    {
+      "id": "gameover",
+      "expected": [
+        "GAME OVER",
+        "TAP TO RETRY"
+      ],
+      "actual": "'GAME OVER TAP TO RETRY' in white font on a black background.",
+      "exact": false,
+      "cer": 1.6364,
+      "line_recall": 1.0,
+      "latency_ms": 8110.32,
+      "error": null
+    }
+  ]
+}

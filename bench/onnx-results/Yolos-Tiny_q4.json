@@ -1,0 +1,68 @@
+{
+  "kind": "onnx",
+  "name": "Yolos-Tiny_q4",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\Yolos-Tiny_q4.onnx",
+  "size_mb": 7.4,
+  "ok": true,
+  "capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "declared_capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "inputs": [
+    {
+      "name": "pixel_values",
+      "shape": [
+        "batch_size",
+        "num_channels",
+        "height",
+        "width"
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "logits",
+      "shape": [
+        "batch_size",
+        100,
+        92
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "pred_boxes",
+      "shape": [
+        "batch_size",
+        100,
+        4
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 33.24,
+    "p95_ms": 43.73,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      100,
+      92
+    ],
+    [
+      1,
+      100,
+      4
+    ]
+  ],
+  "finite": true
+}

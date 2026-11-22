@@ -1,0 +1,52 @@
+{
+  "kind": "onnx",
+  "name": "mobilenetv2-10",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\mobilenetv2-10.onnx",
+  "size_mb": 13.3,
+  "ok": true,
+  "capabilities": [
+    "frame_classifier",
+    "image_encoder",
+    "onnx"
+  ],
+  "declared_capabilities": [
+    "frame_classifier",
+    "image_encoder",
+    "onnx"
+  ],
+  "inputs": [
+    {
+      "name": "input",
+      "shape": [
+        "batch_size",
+        3,
+        224,
+        224
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "output",
+      "shape": [
+        "batch_size",
+        1000
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 1.67,
+    "p95_ms": 1.73,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      1000
+    ]
+  ],
+  "finite": true
+}

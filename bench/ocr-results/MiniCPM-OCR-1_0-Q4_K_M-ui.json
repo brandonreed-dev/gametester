@@ -1,0 +1,411 @@
+{
+  "kind": "ocr",
+  "name": "MiniCPM-OCR-1_0-Q4_K_M-ui",
+  "runtime": "http",
+  "corpus": "out\\ui-corpus\\ocr",
+  "started_at": "2026-11-20T18:09:41+00:00",
+  "metrics": {
+    "items": 30,
+    "exact_rate": 1.0,
+    "mean_cer": 0.0,
+    "line_recall": 1.0,
+    "p50_ms": 88.29,
+    "p95_ms": 88.73,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "menu-easy-0",
+      "expected": [
+        "GAME TESTER"
+      ],
+      "actual": "GAME TESTER",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 2318.61,
+      "error": null
+    },
+    {
+      "id": "menu-easy-1",
+      "expected": [
+        "PLAY",
+        "SETTINGS",
+        "QUIT"
+      ],
+      "actual": "PLAY\nSETTINGS\nQUIT",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 6658.47,
+      "error": null
+    },
+    {
+      "id": "menu-medium-0",
+      "expected": [
+        "GAME TESTER"
+      ],
+      "actual": "GAME TESTER",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 132.52,
+      "error": null
+    },
+    {
+      "id": "menu-medium-1",
+      "expected": [
+        "PLAY",
+        "SETTINGS",
+        "QUIT"
+      ],
+      "actual": "PLAY\nSETTINGS\nQUIT",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 203.12,
+      "error": null
+    },
+    {
+      "id": "menu-hard-0",
+      "expected": [
+        "GAME TESTER"
+      ],
+      "actual": "GAME TESTER",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 127.57,
+      "error": null
+    },
+    {
+      "id": "menu-hard-1",
+      "expected": [
+        "PLAY",
+        "SETTINGS",
+        "QUIT"
+      ],
+      "actual": "PLAY\nSETTINGS\nQUIT",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 6628.58,
+      "error": null
+    },
+    {
+      "id": "hud-easy-0",
+      "expected": [
+        "HEALTH 87",
+        "AMMO 24",
+        "SCORE 1250"
+      ],
+      "actual": "HEALTH 87\nAMMO 24\nSCORE 1250",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 2778.49,
+      "error": null
+    },
+    {
+      "id": "hud-easy-1",
+      "expected": [
+        "TAP TO CONTINUE"
+      ],
+      "actual": "TAP TO CONTINUE",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 2474.8,
+      "error": null
+    },
+    {
+      "id": "hud-medium-0",
+      "expected": [
+        "HEALTH 87",
+        "AMMO 24",
+        "SCORE 1250"
+      ],
+      "actual": "HEALTH 87\nAMMO 24\nSCORE 1250",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 389.42,
+      "error": null
+    },
+    {
+      "id": "hud-medium-1",
+      "expected": [
+        "TAP TO CONTINUE"
+      ],
+      "actual": "TAP TO CONTINUE",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 170.65,
+      "error": null
+    },
+    {
+      "id": "hud-hard-0",
+      "expected": [
+        "HEALTH 87",
+        "AMMO 24",
+        "SCORE 1250"
+      ],
+      "actual": "HEALTH 87\nAMMO 24\nSCORE 1250",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 382.04,
+      "error": null
+    },
+    {
+      "id": "hud-hard-1",
+      "expected": [
+        "TAP TO CONTINUE"
+      ],
+      "actual": "TAP TO CONTINUE",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 190.58,
+      "error": null
+    },
+    {
+      "id": "shop-easy-0",
+      "expected": [
+        "ITEM SHOP"
+      ],
+      "actual": "ITEM SHOP",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 2425.63,
+      "error": null
+    },
+    {
+      "id": "shop-easy-1",
+      "expected": [
+        "Health Potion",
+        "50 GOLD"
+      ],
+      "actual": "Health Potion\n50 GOLD",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 2320.95,
+      "error": null
+    },
+    {
+      "id": "shop-medium-0",
+      "expected": [
+        "ITEM SHOP"
+      ],
+      "actual": "ITEM SHOP",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 108.74,
+      "error": null
+    },
+    {
+      "id": "shop-medium-1",
+      "expected": [
+        "Health Potion",
+        "50 GOLD"
+      ],
+      "actual": "Health Potion\n50 GOLD",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 164.34,
+      "error": null
+    },
+    {
+      "id": "shop-hard-0",
+      "expected": [
+        "ITEM SHOP"
+      ],
+      "actual": "ITEM SHOP",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 96.55,
+      "error": null
+    },
+    {
+      "id": "shop-hard-1",
+      "expected": [
+        "Health Potion",
+        "50 GOLD"
+      ],
+      "actual": "Health Potion\n50 GOLD",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 173.23,
+      "error": null
+    },
+    {
+      "id": "pause-easy-0",
+      "expected": [
+        "PAUSED"
+      ],
+      "actual": "PAUSED",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 2298.86,
+      "error": null
+    },
+    {
+      "id": "pause-easy-1",
+      "expected": [
+        "RESUME",
+        "RESTART",
+        "QUIT"
+      ],
+      "actual": "RESUME\nRESTART\nQUIT",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 7263.46,
+      "error": null
+    },
+    {
+      "id": "pause-medium-0",
+      "expected": [
+        "PAUSED"
+      ],
+      "actual": "PAUSED",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 91.22,
+      "error": null
+    },
+    {
+      "id": "pause-medium-1",
+      "expected": [
+        "RESUME",
+        "RESTART",
+        "QUIT"
+      ],
+      "actual": "RESUME\nRESTART\nQUIT",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 211.61,
+      "error": null
+    },
+    {
+      "id": "pause-hard-0",
+      "expected": [
+        "PAUSED"
+      ],
+      "actual": "PAUSED",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 87.79,
+      "error": null
+    },
+    {
+      "id": "pause-hard-1",
+      "expected": [
+        "RESUME",
+        "RESTART",
+        "QUIT"
+      ],
+      "actual": "RESUME\nRESTART\nQUIT",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 7189.77,
+      "error": null
+    },
+    {
+      "id": "dialog-easy-0",
+      "expected": [
+        "SKIP",
+        "ELDER",
+        "The bridge is out. We can",
+        "cross at the ford."
+      ],
+      "actual": "SKIP\nELDER\nThe bridge is out. We can\ncross at the ford.",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 2755.38,
+      "error": null
+    },
+    {
+      "id": "dialog-easy-1",
+      "expected": [
+        "CROSS THE FORD",
+        "GO BACK"
+      ],
+      "actual": "CROSS THE FORD GO BACK",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 2384.29,
+      "error": null
+    },
+    {
+      "id": "dialog-medium-0",
+      "expected": [
+        "SKIP",
+        "ELDER",
+        "The bridge is out. We can",
+        "cross at the ford."
+      ],
+      "actual": "SKIP\nELDER\nThe bridge is out. We can\ncross at the ford.",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 377.36,
+      "error": null
+    },
+    {
+      "id": "dialog-medium-1",
+      "expected": [
+        "CROSS THE FORD",
+        "GO BACK"
+      ],
+      "actual": "CROSS THE FORD GO BACK",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 207.11,
+      "error": null
+    },
+    {
+      "id": "dialog-hard-0",
+      "expected": [
+        "SKIP",
+        "ELDER",
+        "The bridge is out. We can",
+        "cross at the ford."
+      ],
+      "actual": "SKIP\nELDER\nThe bridge is out. We can\ncross at the ford.",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 380.0,
+      "error": null
+    },
+    {
+      "id": "dialog-hard-1",
+      "expected": [
+        "CROSS THE FORD",
+        "GO BACK"
+      ],
+      "actual": "CROSS THE FORD\nGO BACK",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 2396.86,
+      "error": null
+    }
+  ]
+}

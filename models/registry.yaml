@@ -1,0 +1,170 @@
+# GameTester model registry
+#
+# Two-layer config:
+#   1. `providers` — where models live and how they run.
+#   2. `slots`     — what a role NEEDS (requirements), not which model to use.
+#
+# The resolver discovers bundles, probes capabilities, and picks per slot.
+# Adding a model should require no edit to this file unless you want to pin it.
+
+version: 1
+
+paths:
+  # Large artifacts do not belong on C: (46 GB free, 69 GB of models already there).
+  data_root: "H:/GameTester"
+  artifact_retention_days: 14
+  min_free_gb: 10
+
+providers:
+  # Flat folder of .gguf files, including mmproj-* projectors and mtp-* draft heads.
+  lofiai_dir:
+    enabled: true
+    path: "C:/Users/brand/.lofiaistudio/models/text"
+    pairing:
+      projector_prefix: "mmproj-"
+      draft_prefix: "mtp-"
+    notes: >
+      Observed 2026-11-19: 26 files, 69 GB. Includes LFM3-Omni-2B + projector,
+      d1-Omni-2B, Tev1-08B/4B, gemma-4-E2B/E4B, Qwen3.5-2B/4b/9b, Qwen3.8-4B/9B,
+      Granite4.2-8B, Ornith1.5-9B-BF16, embeddinggemma-2, an orphan
+      mmproj-Qwythos-9B-v2-BF16, mtp-* draft heads, and two generators.
+
+  ollama:
+    enabled: true
+    url: "http://127.0.0.1:11434"
+    use_cli_fallback: true   # the HTTP API can lag while the desktop app starts
+    keep_alive: "5m"
+
+  llama_cpp:
+    enabled: true
+    bin: "C:/tools/llama.cpp/llama-server.exe"
+    model_dirs:
+      - "H:/models/gguf"
+
+  onnx:
+    enabled: true
+    dir: "H:/models/onnx"
+    kinds: [detector, embedder]
+
+  hf_cache:
+    enabled: false
+    dir: "~/.cache/huggingface"
+
+  openai_compat:
+    enabled: false
+    endpoints: []            # e.g. LM Studio on :1234, vLLM on :8000
+
+runtimes:
+  default_order: [llama_cpp, ollama, openai_compat]
+  onnx_order: [onnx]
+
+# Slots declare capability requirements and constraints.
+# `candidates: auto` means "resolve from everything discovered and probed".
+slots:
+  reflex.detector:
+    policy: pinned
+    requires: [object_detection, onnx]
+    constraints: { max_latency_ms: 10 }
+    # Both measured on CPU at the exported 640x640 (ADR-035): 21 ms and 25 ms p95, over the 10 ms
+    # budget. They are pinned so the refusal names the measured number instead of "not on disk".
+    candidates: [Yolo26n, Yolo-v10n]
+
+  reflex.policy:
+    policy: pinned
+    requires: [frame_classifier]
+    constraints: { max_latency_ms: 4 }
+    candidates: [screen-state-v1]
+
+  semantics.primary:
+    policy: auto_by_score
+    requires: [image, json]
+    constraints: { max_vram_mb: 4200, min_ctx: 8192, max_swap_s: 5 }
+    prefer: [grounding_accuracy, p95_latency]
+    candidates: auto
+
+  semantics.ocr:
+    policy: auto_by_score
+    requires: [ocr]
+    constraints: { max_vram_mb: 4200, max_swap_s: 5 }
+    prefer: [ocr_accuracy, p95_latency]
+    candidates: auto
+
+  semantics.fallback:
+    policy: pinned
+    requires: [image]
+    constraints: { max_vram_mb: 2400, max_swap_s: 5 }
+    candidates: [LFM3-Omni-2B-Q4_K_M]
+
+  router:
+    policy: pinned
+    requires: [text, json]
+    constraints: { max_vram_mb: 1200, max_latency_ms: 120, max_swap_s: 5 }
+    candidates: [Qwen2.5-0.5B-Instruct-IQ2_M, LFM3-1.7B-Q8_0]
+
+  # A non-generative decision model answers typed questions with probabilities (ADR-036). Measured:
+  # Julia choice 5/5 at 44 ms p95 with Brier 0.0023; d1-Omni 8/8 but 497 ms, over this budget.
+  router.decision:
+    policy: pinned
+    requires: [decision]
+    constraints: { max_latency_ms: 120 }
+    candidates: [Julia-1-Q8_0, d1-Omni-2B-Q8_0]
+
+  planner:
+    policy: pinned
+    requires: [text, json]
+    constraints: { max_vram_mb: 6000, min_ctx: 16384, max_swap_s: 20 }
+    prefer: [reasoning_quality]
+    # coder-1.5b measured 4/4 correct at 368 ms (Granite: 4/4 at 1.10 s); it is the measured fallback.
+    candidates: [Granite4.2-8B, qwen2.5-coder-1.5b, qwen3_8_9B]
+
+  embedder:
+    policy: pinned
+    requires: [embeddings]
+    # Order is the preference order, and it is set by measurement (ADR-034/037/042). nomic keeps the
+    # slot: 36/36 top-1 with stronger margins than e5 (+0.141 vs +0.087) and the lowest latency of the
+    # 100% group. bge-small is 5x faster (2.7 ms) and half the dimension but needs the in-process ONNX
+    # path; paraphrase-mpnet is 97.2% at 5.7 ms with the strongest margin (+0.263) and needs its own
+    # 30 527-token vocab; embeddinggemma is 94.4%; e5 is 100% but 52.8 ms.
+    candidates:
+      - nomic-embed-text-v1.5
+      - bge-small-en-v1.5
+      - paraphrase-mpnet-base-v2_qint8
+      - embeddinggemma-2-Q8_0
+      - e5-base-v2_O4
+
+  judge:
+    policy: auto_by_score
+    requires: [image, json]
+    constraints: { max_vram_mb: 4200, max_swap_s: 20 }
+    prefer: [grounding_accuracy]
+    candidates: auto
+
+budget:
+  vram_total_mb: 8188
+  vram_reserved_mb: 900        # display + driver headroom
+  vram_max_model_mb: 7200
+  kv_cache_estimate_per_1k_ctx_mb: 48
+  sequential_bench: true
+
+probes:
+  cache: true
+  timeout_s: 90
+  suite: [text, json_schema, image, multi_image, grounding, coord_space, audio, tools, context, throughput]
+  coord_normalisation: [absolute_px, normalised_1000, normalised_1, relative_0_1]
+
+bench:
+  corpus: "H:/GameTester/bench/corpus"
+  metrics: [grounding_iou, tap_hit_rate, state_top1, state_top3, ocr_cer, action_agreement, json_validity, latency_p50, latency_p95, vram_peak, refusal_rate]
+  report_dir: "H:/GameTester/bench/results"
+  pin_emulator_offline: true
+
+exclusions:
+  # Discovered and reported, never offered as slot candidates.
+  kinds: [image_generator, video_generator, draft_head, orphan_projector]
+  known:
+    - qwen-image-2.1-Q4_K_M.gguf
+    - Wan2.2-TI2V-5B-Q4_K_M.gguf
+    - mmproj-Qwythos-9B-v2-BF16.gguf
+    - mtp-gemma-4-E2B-it-Q4_0.gguf
+    - mtp-gemma-4-E4B-it-Q4_0.gguf
+    - mtp-gemma-4-E4B-it-Q4_0-2.gguf

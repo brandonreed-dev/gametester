@@ -1,0 +1,52 @@
+{
+  "kind": "onnx",
+  "name": "mobilenet_v2_1.4_224",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\mobilenet_v2_1.4_224.onnx",
+  "size_mb": 23.3,
+  "ok": true,
+  "capabilities": [
+    "frame_classifier",
+    "image_encoder",
+    "onnx"
+  ],
+  "declared_capabilities": [
+    "frame_classifier",
+    "image_encoder",
+    "onnx"
+  ],
+  "inputs": [
+    {
+      "name": "pixel_values",
+      "shape": [
+        "batch_size",
+        3,
+        224,
+        224
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "logits",
+      "shape": [
+        "batch_size",
+        1001
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 2.79,
+    "p95_ms": 2.93,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      1001
+    ]
+  ],
+  "finite": true
+}

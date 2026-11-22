@@ -1,0 +1,19 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "GameTester Telemetry",
+  "Description": "Telemetry bridge for the GameTester Android test harness. Emits protocol v1 messages (state, perf, events, marks, input echo, asserts) over UDP/TCP.",
+  "Category": "Testing",
+  "CreatedBy": "GameTester",
+  "CanContainContent": false,
+  "IsBetaVersion": true,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "GameTesterTelemetry",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

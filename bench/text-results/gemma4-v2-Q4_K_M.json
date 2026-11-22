@@ -1,0 +1,90 @@
+{
+  "kind": "text",
+  "name": "gemma4-v2-Q4_K_M",
+  "runtime": "http",
+  "started_at": "2026-11-20T14:34:48+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 0.1667,
+    "actionable_rate": 0.1667,
+    "scored_tasks": 4,
+    "correct_rate": 0.25,
+    "p50_ms": 9436.76,
+    "p95_ms": 9802.31,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "The player needs to open the map, which is a single tap on the map icon. The action is tap and confidence is 1.0.",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "no_json_object",
+      "latency_ms": 37070.43,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "route_none",
+      "raw": "The game is on a non-interactive loading screen, so no user input is appropriate. The correct action is none with full confidence.",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "no_json_object",
+      "latency_ms": 25277.32,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "state_class",
+      "raw": "A large 'CONTINUE' button is the primary call to action on a main menu, not a gameplay screen or a dialog. The back arrow is a standard menu navigation element. The state is menu.",
+      "valid": false,
+      "actionable": false,
+      "correct": null,
+      "reason": "no_json_object",
+      "latency_ms": 68937.53,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "goal_pick",
+      "raw": "Tutorial is finished, so the next objective is to collect 10 coins. The player currently has 4, so the goal is still achievable and is the most immediate next step.",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "no_json_object",
+      "latency_ms": 71567.05,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "retry_choice",
+      "raw": "The user reports three consecutive taps with no visual change \u2014 a classic unresponsive UI state. The best recovery is to restart the level, which resets the game state and reloads the scene. Backtrack is not applicable (no previous state to return to), and abort is too extreme for a single unrespons",
+      "valid": false,
+      "actionable": false,
+      "correct": null,
+      "reason": "no_json_object",
+      "latency_ms": 72090.49,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "json_only",
+      "raw": "{\"ok\": true}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 9030.59,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    }
+  ]
+}

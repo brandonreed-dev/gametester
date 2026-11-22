@@ -1,0 +1,68 @@
+{
+  "kind": "onnx",
+  "name": "LibreTinyFormers",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\LibreTinyFormers.onnx",
+  "size_mb": 43.7,
+  "ok": true,
+  "capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "declared_capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "inputs": [
+    {
+      "name": "images",
+      "shape": [
+        "batch",
+        3,
+        640,
+        640
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pred_logits",
+      "shape": [
+        "batch",
+        300,
+        80
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "pred_boxes",
+      "shape": [
+        "batch",
+        300,
+        4
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 169.79,
+    "p95_ms": 181.28,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      300,
+      80
+    ],
+    [
+      1,
+      300,
+      4
+    ]
+  ],
+  "finite": true
+}

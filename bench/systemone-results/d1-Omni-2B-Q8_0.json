@@ -1,0 +1,110 @@
+{
+  "kind": "systemone",
+  "name": "d1-Omni-2B-Q8_0",
+  "metrics": {
+    "items": 8,
+    "correct_rate": 1.0,
+    "brier": 0.0731,
+    "mean_confidence": 0.7917,
+    "p50_ms": 465.36,
+    "p95_ms": 496.58,
+    "verdict": "scored",
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "menu",
+      "type": "choice",
+      "predicted": "menu",
+      "expected": "menu",
+      "correct": true,
+      "confidence": 0.9286,
+      "brier": 0.0073,
+      "latency_ms": 491.07,
+      "error": null
+    },
+    {
+      "id": "gameplay",
+      "type": "choice",
+      "predicted": "gameplay",
+      "expected": "gameplay",
+      "correct": true,
+      "confidence": 0.5835,
+      "brier": 0.2745,
+      "latency_ms": 486.31,
+      "error": null
+    },
+    {
+      "id": "paused",
+      "type": "choice",
+      "predicted": "paused",
+      "expected": "paused",
+      "correct": true,
+      "confidence": 0.811,
+      "brier": 0.0554,
+      "latency_ms": 496.58,
+      "error": null
+    },
+    {
+      "id": "shop",
+      "type": "choice",
+      "predicted": "shop",
+      "expected": "shop",
+      "correct": true,
+      "confidence": 0.9433,
+      "brier": 0.0046,
+      "latency_ms": 448.5,
+      "error": null
+    },
+    {
+      "id": "hud_critical",
+      "type": "choice",
+      "predicted": "critical",
+      "expected": "critical",
+      "correct": true,
+      "confidence": 0.9832,
+      "brier": 0.0006,
+      "latency_ms": 420.67,
+      "error": null
+    },
+    {
+      "id": "urgency_idle",
+      "type": "score",
+      "predicted": 0.0,
+      "expected": [
+        0,
+        1
+      ],
+      "correct": true,
+      "confidence": 0.6371,
+      "brier": null,
+      "latency_ms": 389.98,
+      "error": null
+    },
+    {
+      "id": "urgency_critical",
+      "type": "score",
+      "predicted": 3.0,
+      "expected": [
+        2,
+        3
+      ],
+      "correct": true,
+      "confidence": 0.7095,
+      "brier": null,
+      "latency_ms": 403.31,
+      "error": null
+    },
+    {
+      "id": "goal",
+      "type": "choice",
+      "predicted": "collect",
+      "expected": "collect",
+      "correct": true,
+      "confidence": 0.7374,
+      "brier": 0.0964,
+      "latency_ms": 465.36,
+      "error": null
+    }
+  ]
+}

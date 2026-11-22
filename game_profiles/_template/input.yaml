@@ -1,0 +1,72 @@
+# Control scheme template — copy to game_profiles/<your-game>/input.yaml
+#
+# The scheme tells the motor layer *how* this game is played. Pick a template below,
+# then calibrate it with `testerd calibrate input` (≤ 10 s) instead of guessing.
+#
+# Templates: tap_only | dual_stick | swipe_lanes | drag_merge |
+#            rhythm_multitouch | tilt_steer | hybrid
+
+name: dual_stick
+template: dual_stick
+
+# Screen regions in device pixels at the reference resolution (1080x2400).
+# Calibration refines these; vision auto-detection can propose them.
+resolution: [1080, 2400]
+
+regions:
+  move_stick:
+    center: [220, 1720]
+    radius: 170
+    deadzone: 0.12
+    response: linear          # linear | exponential
+  aim_stick:
+    center: [860, 1720]
+    radius: 170
+    deadzone: 0.08
+    response: linear
+  fire_button:
+    center: [960, 1500]
+    radius: 70
+    hold_supported: true
+
+hands:
+  left:
+    role: movement
+    motor_sigma: 0.04
+    reaction_ms: 210
+  right:
+    role: aim_and_fire
+    motor_sigma: 0.03
+    reaction_ms: 190
+  asynchrony_ms: { median: 22, sigma: 8 }
+
+timing:
+  min_hold_ms: 45             # calibrated: shortest hold the game registers
+  max_apm: 260                # hard ceiling enforced by the scheduler
+  stick_update_hz: 30
+  tap_after_release_ms: 40
+
+finger_policy:
+  pinned:
+    - { hand: left,  region: move_stick, id: 0 }
+    - { hand: right, region: aim_stick,  id: 1 }
+  free_slots: 8               # ids 2..9 available for taps/chords
+  max_simultaneous: 4         # realism cap; the emulator supports 10
+
+gestures:
+  tap:      { jitter_px: 6, hold_ms: { median: 70, sigma: 15 } }
+  hold:     { min_ms: 120, max_ms: 2500 }
+  swipe:    { path: minimum_jerk, curvature: 0.15, duration_ms_per_100px: 90 }
+  flick:    { overshoot_probability: 0.08, min_velocity_px_ms: 1.2 }
+  drag:     { path: bezier, grip_bias_px: 4 }
+
+verification:
+  # How to confirm a gesture did something. Telemetry is preferred when available.
+  move_stick: {expect: player_position_delta, min_px: 8}
+  aim_stick:  {expect: aim_direction_change}
+  fire_button: {expect: entity_spawn_or_ammo_decrease, alternate: visual_change}
+  tap:        {expect: visual_change}
+
+notes:
+  - Two joysticks plus one tap run concurrently; the scheduler must never reuse a pinned id.
+  - If the character does not move during calibration, the dead zone is wrong — not the policy.

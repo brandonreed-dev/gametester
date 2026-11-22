@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gametester.local/schema/telemetry-v1.json",
+  "title": "GameTester Telemetry Protocol v1",
+  "description": "Envelope plus message definitions for the GameTester telemetry bridge. One JSON object per UDP datagram, or newline-delimited on TCP.",
+  "type": "object",
+  "required": ["type", "protocol"],
+  "properties": {
+    "type": {
+      "enum": ["hello", "capabilities", "state", "perf", "event", "mark", "input_echo", "assert", "bye"]
+    },
+    "protocol": { "type": "integer", "const": 1 },
+    "schema": { "type": "string", "maxLength": 16 },
+    "t_mono_ms": { "type": "integer", "minimum": 0 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "hello" } } },
+      "then": {
+        "required": ["engine", "build_id", "variant", "clock"],
+        "properties": {
+          "engine": { "enum": ["unity", "unreal", "custom", "unknown"] },
+          "engine_version": { "type": "string" },
+          "build_id": { "type": "string" },
+          "game_version": { "type": "string" },
+          "variant": { "enum": ["A", "B", "C", "D"] },
+          "seed": { "type": "integer" },
+          "clock": {
+            "type": "object",
+            "required": ["uptime_ms"],
+            "properties": {
+              "uptime_ms": { "type": "integer", "minimum": 0 },
+              "utc_ms": { "type": "integer" }
+            }
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "abi": { "type": "string" },
+              "api": { "type": "integer" },
+              "device": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "capabilities" } } },
+      "then": {
+        "required": ["entities", "ui_affordances", "frame_timing", "input_echo", "marks"],
+        "properties": {
+          "entities": { "type": "boolean" },
+          "entity_velocity": { "type": "boolean" },
+          "entity_hitbox": { "type": "boolean" },
+          "ui_affordances": { "type": "boolean" },
+          "frame_timing": { "type": "boolean" },
+          "input_echo": { "type": "boolean" },
+          "marks": { "type": "boolean" },
+          "rng_seed": { "type": "boolean" },
+          "max_entities": { "type": "integer", "minimum": 0, "maximum": 512 },
+          "state_hz": { "type": "integer", "minimum": 1, "maximum": 120 },
+          "display": {
+            "type": "object",
+            "description": "Guest display size in pixels. The host captures at a lower resolution, so every coordinate from telemetry must be scaled by capture_width / display.width.",
+            "required": ["width", "height"],
+            "properties": {
+              "width": { "type": "integer", "minimum": 1 },
+              "height": { "type": "integer", "minimum": 1 },
+              "rotation": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "state" } } },
+      "then": {
+        "required": ["t_mono_ms", "scene", "player"],
+        "properties": {
+          "scene": { "type": "string", "maxLength": 128 },
+          "state": { "type": "string", "maxLength": 64 },
+          "player": {
+            "type": "object",
+            "properties": {
+              "pos": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+              "vel": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+              "hp": { "type": "number" },
+              "res": { "type": "object", "additionalProperties": { "type": "number" } }
+            }
+          },
+          "entities": {
+            "type": "array",
+            "maxItems": 512,
+            "items": {
+              "type": "object",
+              "required": ["id", "type", "pos"],
+              "properties": {
+                "id": { "type": "integer" },
+                "type": { "type": "string", "maxLength": 64 },
+                "pos": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+                "vel": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+                "r_hit": { "type": "number", "minimum": 0 },
+                "ttl_ms": { "type": "integer", "minimum": 0 },
+                "state": { "type": "string", "maxLength": 64 }
+              }
+            }
+          },
+          "ui": {
+            "type": "object",
+            "properties": {
+              "screen": { "type": "string", "maxLength": 128 },
+              "dialogs": { "type": "array", "items": { "type": "string" } },
+              "affordances": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "bounds"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "label": { "type": "string" },
+                    "bounds": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+                    "enabled": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "perf" } } },
+      "then": {
+        "required": ["frame_ms"],
+        "properties": {
+          "frame_ms": { "type": "number", "minimum": 0 },
+          "fps": { "type": "number", "minimum": 0 },
+          "cpu_ms": { "type": "number", "minimum": 0 },
+          "gpu_ms": { "type": "number", "minimum": 0 },
+          "draw_calls": { "type": "integer", "minimum": 0 },
+          "tris": { "type": "integer", "minimum": 0 },
+          "mem_mb": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "event" } } },
+      "then": {
+        "required": ["ev"],
+        "properties": {
+          "ev": { "type": "string", "maxLength": 64 },
+          "level": { "type": "string" },
+          "duration_ms": { "type": "number" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "mark" } } },
+      "then": {
+        "required": ["label", "t_mono_ms"],
+        "properties": {
+          "label": { "type": "string", "maxLength": 128 },
+          "note": { "type": "string", "maxLength": 512 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "input_echo" } } },
+      "then": {
+        "required": ["ev", "event_time_ms"],
+        "properties": {
+          "ev": { "enum": ["touch", "key", "mouse", "sensor"] },
+          "event_time_ms": { "type": "integer", "minimum": 0 },
+          "action": { "enum": ["DOWN", "MOVE", "UP", "CANCEL"] },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "pointer": { "type": "integer", "minimum": 0, "maximum": 9 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "assert" } } },
+      "then": {
+        "required": ["id", "ok"],
+        "properties": {
+          "id": { "type": "string", "maxLength": 128 },
+          "ok": { "type": "boolean" },
+          "message": { "type": "string", "maxLength": 2048 },
+          "severity": { "enum": ["info", "low", "medium", "high", "critical"] }
+        }
+      }
+    }
+  ]
+}

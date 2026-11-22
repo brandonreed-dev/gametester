@@ -1,0 +1,58 @@
+{
+  "kind": "onnx",
+  "name": "ettin-reranker-32m-v1",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\ettin-reranker-32m-v1.onnx",
+  "size_mb": 121.8,
+  "ok": true,
+  "capabilities": [
+    "onnx",
+    "text_encoder"
+  ],
+  "declared_capabilities": [
+    "onnx",
+    "text_encoder"
+  ],
+  "inputs": [
+    {
+      "name": "input_ids",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    },
+    {
+      "name": "attention_mask",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "last_hidden_state",
+      "shape": [
+        "batch_size",
+        "sequence_length",
+        384
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 4.17,
+    "p95_ms": 4.28,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      32,
+      384
+    ]
+  ],
+  "finite": true
+}

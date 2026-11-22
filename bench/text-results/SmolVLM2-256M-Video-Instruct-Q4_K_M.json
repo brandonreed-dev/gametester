@@ -1,0 +1,90 @@
+{
+  "kind": "text",
+  "name": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+  "runtime": "http",
+  "started_at": "2026-11-20T15:13:55+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 0.5,
+    "actionable_rate": 0.1667,
+    "scored_tasks": 4,
+    "correct_rate": 0.25,
+    "p50_ms": 129.8,
+    "p95_ms": 131.54,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "The correct JSON object to use for this scenario is:\n\n```json\n{\n  \"action\": \"one of tap\",\n  \"confidence\": 0.1\n}\n```\n\nThis JSON object specifies that the player should tap the \"one of tap\" action, which means that the player should press the \"one of tap\" button.",
+      "valid": true,
+      "actionable": false,
+      "correct": false,
+      "reason": "action='one of tap' not in ['tap', 'hold', 'swipe', 'none']",
+      "latency_ms": 431.46,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "route_none",
+      "raw": "The correct answer is \"none\". The game is in a loading screen with no interactive elements, so the correct action is \"none\". The \"action\" is \"none\", and the \"confidence\" is 0.",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "no_json_object",
+      "latency_ms": 205.44,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "state_class",
+      "raw": "To classify the state, you need to determine the current state of the game. Here are some possible classifications:\n\n1. Menu: This is the default state of the game. It means that the user is currently in the menu.\n\n2. gameplay: This is the state of the game where the user is interacting with the gam",
+      "valid": true,
+      "actionable": false,
+      "correct": null,
+      "reason": "state={'menu': {'confidence': 0.0, 'game_mode': 'menu'}} not in ['menu', 'gameplay', 'dialog', 'loading']",
+      "latency_ms": 1063.06,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "length"
+    },
+    {
+      "id": "goal_pick",
+      "raw": "To complete the tutorial, collect 10 coins, reach level 3, and then finish the tutorial. The goal is to collect 10 coins and reach level 3. The reason is to complete the tutorial. The goal is to collect 10 coins and reach level 3. The reason is to complete the tutorial.\n\nThe goal is to collect 10 co",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "no_json_object",
+      "latency_ms": 1054.76,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "retry_choice",
+      "raw": "The last three taps did nothing and the screen has not changed. So, the recovery step is retry.",
+      "valid": false,
+      "actionable": false,
+      "correct": null,
+      "reason": "no_json_object",
+      "latency_ms": 127.86,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "json_only",
+      "raw": "You can use the `json` module to parse JSON data and return a JSON object. Here's an example:\n\n```python\nimport json\n\njson_data = '{\"ok\": true}'\njson_obj = json.dumps(json_data)\nprint(json_obj)\n```\n\nThis will output:\n\n```\n{\"ok\": true}\n```\n\nThe `json` module is used to parse JSON data, and the `json_",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 531.99,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    }
+  ]
+}

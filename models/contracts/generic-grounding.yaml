@@ -1,0 +1,73 @@
+# Grounding contract (generic)
+
+# The universal fallback contract. Selected for any model whose probes report image_input: true
+# and which has no family-specific contract. Family-specific contracts live beside this file and
+# override the prompt and parser, never the safety rules.
+
+id: generic-grounding
+version: 1
+applies_when:
+  image_input: true
+priority: 100           # higher wins when several contracts apply
+
+input:
+  images: 1             # latest full-resolution frame
+  max_edge_px: 1280
+  include_context: true # screen name, recent actions, current goal
+
+prompt:
+  system: |
+    You are a game-testing vision agent. You see one screenshot of an Android game.
+    Ground the requested intent to a single on-screen target.
+
+    Rules:
+    - Task UI is usually full-screen or full-width; use the whole frame only when necessary.
+    - Task UI may include browsers; treat them as opaque targets.
+    - State only what is visible. If the target is absent, return null.
+    - Output JSON only. No prose, no markdown.
+
+  user_template: |
+    Goal: {goal}
+    Intent: {intent}
+    Visible labels (if any): {labels}
+    Reply with one JSON object, no prose and no markdown.
+    "action" must be exactly one of: tap, hold, swipe, none.
+    "x" and "y" must be numbers between 0 and 1.
+    Example: {"action":"tap","target":{"x":0.5,"y":0.5,"label":"start"},"confidence":0.9}
+
+output_schema:
+  type: object
+  required: [action, confidence]
+  properties:
+    action: { enum: [tap, hold, swipe, none] }
+    target:
+      type: object
+      required: [x, y]
+      properties:
+        x: { type: number, minimum: 0, maximum: 1 }
+        y: { type: number, minimum: 0, maximum: 1 }
+        label: { type: string, maxLength: 64 }
+    confidence: { type: number, minimum: 0, maximum: 1 }
+    reasoning: { type: string, maxLength: 400 }
+
+coord_normalisation: model_declared   # probe result decides; converted to [0,1] after parse
+repair:
+  retries: 1
+  strategy: json_only
+  on_failure: abstain
+
+safety:
+  min_confidence: 0.55
+  require_target_for_actions: true
+  forbid_actions_on: [purchase_confirm, delete_save, permission_dialog]
+  abstain_action: none
+
+postconditions:
+  verify_with: [telemetry_affordance, visual_change]
+  on_unverified: retry_adjusted
+
+# Notes
+# - Coordinates are validated against the frame before dispatch; an out-of-range value is a parse
+#   failure, not a clamped tap.
+# - reasoning is kept for the report and never parsed for decisions.
+# - Contracts cannot widen forbid_actions_on; the scheduler enforces the union of all safety rules.

@@ -1,0 +1,68 @@
+{
+  "kind": "onnx",
+  "name": "rtdetr_v2_quantized",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\rtdetr_v2_quantized.onnx",
+  "size_mb": 20.0,
+  "ok": true,
+  "capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "declared_capabilities": [
+    "image_encoder",
+    "object_detection",
+    "onnx"
+  ],
+  "inputs": [
+    {
+      "name": "pixel_values",
+      "shape": [
+        "batch_size",
+        3,
+        "height",
+        "width"
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "logits",
+      "shape": [
+        "batch_size",
+        300,
+        80
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "pred_boxes",
+      "shape": [
+        "batch_size",
+        300,
+        4
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 164.51,
+    "p95_ms": 179.87,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      300,
+      80
+    ],
+    [
+      1,
+      300,
+      4
+    ]
+  ],
+  "finite": true
+}

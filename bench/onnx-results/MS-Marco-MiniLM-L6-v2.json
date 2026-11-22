@@ -1,0 +1,64 @@
+{
+  "kind": "onnx",
+  "name": "MS-Marco-MiniLM-L6-v2",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\MS-Marco-MiniLM-L6-v2.onnx",
+  "size_mb": 86.8,
+  "ok": true,
+  "capabilities": [
+    "onnx",
+    "text_encoder"
+  ],
+  "declared_capabilities": [
+    "onnx",
+    "text_encoder"
+  ],
+  "inputs": [
+    {
+      "name": "input_ids",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    },
+    {
+      "name": "attention_mask",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    },
+    {
+      "name": "token_type_ids",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "logits",
+      "shape": [
+        "batch_size",
+        1
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 3.16,
+    "p95_ms": 3.53,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      1
+    ]
+  ],
+  "finite": true
+}

@@ -1,0 +1,66 @@
+{
+  "kind": "onnx",
+  "name": "bge-small-en-v1.5_quantized",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\bge-small-en-v1.5_quantized.onnx",
+  "size_mb": 32.4,
+  "ok": true,
+  "capabilities": [
+    "onnx",
+    "text_encoder"
+  ],
+  "declared_capabilities": [
+    "onnx",
+    "text_encoder"
+  ],
+  "inputs": [
+    {
+      "name": "input_ids",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    },
+    {
+      "name": "attention_mask",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    },
+    {
+      "name": "token_type_ids",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "last_hidden_state",
+      "shape": [
+        "batch_size",
+        "sequence_length",
+        384
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 3.56,
+    "p95_ms": 4.73,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      32,
+      384
+    ]
+  ],
+  "finite": true
+}

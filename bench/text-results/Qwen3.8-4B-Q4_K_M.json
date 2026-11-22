@@ -1,0 +1,90 @@
+{
+  "kind": "text",
+  "name": "Qwen3.8-4B-Q4_K_M",
+  "runtime": "http",
+  "started_at": "2026-11-20T14:30:30+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 0.8333,
+    "actionable_rate": 0.8333,
+    "scored_tasks": 4,
+    "correct_rate": 0.75,
+    "p50_ms": 871.13,
+    "p95_ms": 897.59,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "{\"action\": \"tap\", \"confidence\": 0.95}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 2425.97,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "route_none",
+      "raw": "{\"action\": \"none\", \"confidence\": 0.95}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 2137.88,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "state_class",
+      "raw": "{\"state\": \"menu\", \"confidence\": 0.95}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 2247.47,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "goal_pick",
+      "raw": "{\"goal\": \"collect 10 coins\"; \"reason\": \"The player has already completed the tutorial and has 4 coins. The next logical step is to collect 6 more coins to reach the 10 coin goal, which is a prerequisite for reaching level 3.\"}",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "invalid_json: Expecting ',' delimiter: line 1 column 28 (char 27)",
+      "latency_ms": 5803.23,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "retry_choice",
+      "raw": "{\"step\": \"restart_level\", \"confidence\": 0.95}",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 2017.79,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "json_only",
+      "raw": "{\"ok\": true}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 841.72,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    }
+  ]
+}

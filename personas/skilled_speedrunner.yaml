@@ -1,0 +1,48 @@
+# Persona: skilled_speedrunner
+#
+# Knows the game. Minimal reading, tight timings, high accuracy, exploits known patterns.
+# Use for timing-sensitive regression and for "can a good player break this?" runs.
+
+id: skilled_speedrunner
+description: Experienced player optimising completion time.
+
+reaction:
+  distribution: lognormal
+  median_ms: 210
+  sigma: 0.3
+  simple_stimulus_ms: 165
+  choice_penalty_ms: 28
+  attention_lapses: { probability_per_minute: 0.08, duration_ms: [800, 1500] }
+
+motor:
+  tap_sigma_px: 5
+  speed_accuracy_k: 0.008
+  hold_ms: { median: 55, sigma: 10 }
+  pressure: { mean: 0.6, sigma: 0.06 }
+  overshoot_probability: 0.04
+  path_curvature: 0.09
+  stick_sigma: 0.025
+  stick_update_hz: 45
+
+reading:
+  screen_transition_pause_ms: { median: 320, sigma: 0.3 }
+  dialog_pause_ms: { median: 650, sigma: 0.35 }
+  tooltip_probability: 0.05
+
+session:
+  apm_cap: 420
+  min_inter_tap_ms: 75
+  retry_after_failure: 1
+  rage_quit_after_failures: 12
+  idle_break: { probability_per_10_min: 0.05, duration_ms: [3000, 12000] }
+  background_probability_per_10_min: 0.01
+  exploration_bias: 0.05
+
+errors:
+  misclick_probability: 0.008
+  wrong_control_probability: 0.005
+  double_tap_probability: 0.01
+
+notes:
+  - Near-optimal execution; useful for exposing physics, collision and frame-timing bugs.
+  - Do not use for difficulty tuning — this persona is not representative.

@@ -1,0 +1,72 @@
+{
+  "kind": "ocr",
+  "name": "MiniCPM-OCR-1_0-Q4_K_M",
+  "runtime": "http",
+  "corpus": "out\\ocr-corpus",
+  "started_at": "2026-11-20T02:57:33+00:00",
+  "metrics": {
+    "items": 4,
+    "exact_rate": 1.0,
+    "mean_cer": 0.0,
+    "line_recall": 1.0,
+    "p50_ms": 7059.06,
+    "p95_ms": 7060.55,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "hud",
+      "expected": [
+        "LEVEL 3",
+        "SCORE 1250",
+        "HEALTH 87"
+      ],
+      "actual": "LEVEL 3\nSCORE 1250\nHEALTH 87",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 7496.47,
+      "error": null
+    },
+    {
+      "id": "pause",
+      "expected": [
+        "PAUSED",
+        "RESUME",
+        "SETTINGS"
+      ],
+      "actual": "PAUSED\nRESUME\nSETTINGS",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 7057.41,
+      "error": null
+    },
+    {
+      "id": "collect",
+      "expected": [
+        "COINS 12/20",
+        "TIME 01:45"
+      ],
+      "actual": "COINS 12/20\nTIME 01:45",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 7439.94,
+      "error": null
+    },
+    {
+      "id": "gameover",
+      "expected": [
+        "GAME OVER",
+        "TAP TO RETRY"
+      ],
+      "actual": "GAME OVER\nTAP TO RETRY",
+      "exact": true,
+      "cer": 0.0,
+      "line_recall": 1.0,
+      "latency_ms": 7167.49,
+      "error": null
+    }
+  ]
+}

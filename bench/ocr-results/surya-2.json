@@ -1,0 +1,72 @@
+{
+  "kind": "ocr",
+  "name": "surya-2",
+  "runtime": "http",
+  "corpus": "out\\ocr-corpus",
+  "started_at": "2026-11-20T02:57:19+00:00",
+  "metrics": {
+    "items": 4,
+    "exact_rate": 0.0,
+    "mean_cer": 3.6404,
+    "line_recall": 0.0,
+    "p50_ms": 1844.6,
+    "p95_ms": 1844.97,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "hud",
+      "expected": [
+        "LEVEL 3",
+        "SCORE 1250",
+        "HEALTH 87"
+      ],
+      "actual": "[{\"label\": \"Text\", \"bbox\": \"72 148 314 250\", \"count\": 20}, {\"label\": \"Text\", \"bbox\": \"72 384 440 483\", \"count\": 20}, {\"label\": \"Text\", \"bbox\": \"72 615 406 718\", \"count\": 20}]",
+      "exact": false,
+      "cer": 3.6071,
+      "line_recall": 0.0,
+      "latency_ms": 2787.66,
+      "error": null
+    },
+    {
+      "id": "pause",
+      "expected": [
+        "PAUSED",
+        "RESUME",
+        "SETTINGS"
+      ],
+      "actual": "[{\"label\": \"Text\", \"bbox\": \"73 151 317 250\", \"count\": 10}, {\"label\": \"Text\", \"bbox\": \"73 386 327 482\", \"count\": 10}, {\"label\": \"Text\", \"bbox\": \"73 617 371 715\", \"count\": 10}]",
+      "exact": false,
+      "cer": 4.9091,
+      "line_recall": 0.0,
+      "latency_ms": 2260.91,
+      "error": null
+    },
+    {
+      "id": "collect",
+      "expected": [
+        "COINS 12/20",
+        "TIME 01:45"
+      ],
+      "actual": "[{\"label\": \"Text\", \"bbox\": \"71 148 444 250\", \"count\": 20}, {\"label\": \"Text\", \"bbox\": \"71 386 395 482\", \"count\": 20}]",
+      "exact": false,
+      "cer": 3.0,
+      "line_recall": 0.0,
+      "latency_ms": 1844.2,
+      "error": null
+    },
+    {
+      "id": "gameover",
+      "expected": [
+        "GAME OVER",
+        "TAP TO RETRY"
+      ],
+      "actual": "[{\"label\": \"Text\", \"bbox\": \"71 148 435 250\", \"count\": 20}, {\"label\": \"Text\", \"bbox\": \"71 386 500 482\", \"count\": 20}]",
+      "exact": false,
+      "cer": 3.0455,
+      "line_recall": 0.0,
+      "latency_ms": 1871.01,
+      "error": null
+    }
+  ]
+}

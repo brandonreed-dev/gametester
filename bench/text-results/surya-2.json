@@ -1,0 +1,90 @@
+{
+  "kind": "text",
+  "name": "surya-2",
+  "runtime": "http",
+  "started_at": "2026-11-20T14:28:57+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 0.1667,
+    "actionable_rate": 0.0,
+    "scored_tasks": 4,
+    "correct_rate": 0.0,
+    "p50_ms": 2587.53,
+    "p95_ms": 2588.8,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "<p>The player should open the map. Choose the input action and confidence. Required: {\"action\": one of tap, hold, swipe, none; \"confidence\": 0..1}</p>",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "invalid_json: Expecting value: line 1 column 12 (char 11)",
+      "latency_ms": 5941.47,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "route_none",
+      "raw": "<p>The game is in a loading screen with no interactive elements. Choose the input action and confidence. Required: {\"action\": one of tap, hold, swipe, none; \"confidence\": 0..1}</p><p>The game is in a loading screen with no interactive elements. Choose the input a",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "invalid_json: Expecting value: line 1 column 12 (char 11)",
+      "latency_ms": 8561.78,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "state_class",
+      "raw": "<p>The screen shows a large 'CONTINUE' button and a small back arrow. Classify the state.</p>",
+      "valid": false,
+      "actionable": false,
+      "correct": null,
+      "reason": "no_json_object",
+      "latency_ms": 2642.47,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "goal_pick",
+      "raw": "<p>The tutorial is done and the player has 4 coins. Pick the next goal.</p>",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "no_json_object",
+      "latency_ms": 2586.12,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "retry_choice",
+      "raw": "<p>The last three taps did nothing and the screen has not changed. Choose the recovery step.</p>",
+      "valid": false,
+      "actionable": false,
+      "correct": null,
+      "reason": "no_json_object",
+      "latency_ms": 2792.11,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "json_only",
+      "raw": "[{\"label\": \"Text\", \"bbox\": \"340 70 660 90\", \"count\": 80}, {\"label\": \"Text\", \"bbox\": \"340 94 660 114\", \"count\": 80}, {\"label\": \"Text\", \"bbox\": \"340 118 660 139\", \"count\": 80}, {\"label\": \"Text\", \"bbox\": \"340 143 660 163\", \"count\": 80}, {\"label\": \"Text\", \"bbox\": \"340 167 660 188\", \"count\": 80}, {\"label",
+      "valid": true,
+      "actionable": false,
+      "correct": false,
+      "reason": "missing ok",
+      "latency_ms": 7648.76,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "length"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "text",
+  "name": "dead",
+  "runtime": "http",
+  "started_at": "2026-11-20T04:14:03+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 0.0,
+    "actionable_rate": 0.0,
+    "scored_tasks": 4,
+    "correct_rate": 0.0,
+    "p50_ms": 2002.25,
+    "p95_ms": 2002.25,
+    "errors": 6
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 2019.14,
+      "error": "ModelTransportError"
+    },
+    {
+      "id": "route_none",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 2002.24,
+      "error": "ModelTransportError"
+    },
+    {
+      "id": "state_class",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": null,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 2015.03,
+      "error": "ModelTransportError"
+    },
+    {
+      "id": "goal_pick",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 2002.83,
+      "error": "ModelTransportError"
+    },
+    {
+      "id": "retry_choice",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": null,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 2007.82,
+      "error": "ModelTransportError"
+    },
+    {
+      "id": "json_only",
+      "raw": "",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "error:ModelTransportError",
+      "latency_ms": 2002.55,
+      "error": "ModelTransportError"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Captured artifacts (large, machine-specific)
+capture/
+runs/
+artifacts/
+build/
+*.npy
+*.mp4
+
+# Generated analysis output
+probes/
+out/
+bench/results/
+
+# .NET build output (validation harness)
+bin/
+obj/
+
+# Native validation harness output
+*.exe
+*.pdb
+*.obj
+
+# Local config
+.env

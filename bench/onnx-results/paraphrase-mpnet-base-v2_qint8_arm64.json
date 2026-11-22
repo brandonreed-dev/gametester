@@ -1,0 +1,58 @@
+{
+  "kind": "onnx",
+  "name": "paraphrase-mpnet-base-v2_qint8_arm64",
+  "file": "C:\\Users\\brand\\.lofiaistudio\\models\\misc\\paraphrase-mpnet-base-v2_qint8_arm64.onnx",
+  "size_mb": 105.0,
+  "ok": true,
+  "capabilities": [
+    "onnx",
+    "text_encoder"
+  ],
+  "declared_capabilities": [
+    "onnx",
+    "text_encoder"
+  ],
+  "inputs": [
+    {
+      "name": "input_ids",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    },
+    {
+      "name": "attention_mask",
+      "shape": [
+        "batch_size",
+        "sequence_length"
+      ],
+      "type": "tensor(int64)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "last_hidden_state",
+      "shape": [
+        "batch_size",
+        "sequence_length",
+        768
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metrics": {
+    "p50_ms": 9.08,
+    "p95_ms": 12.15,
+    "runs": 12
+  },
+  "error": null,
+  "output_shapes": [
+    [
+      1,
+      32,
+      768
+    ]
+  ],
+  "finite": true
+}

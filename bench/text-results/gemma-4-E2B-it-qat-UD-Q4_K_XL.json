@@ -1,0 +1,90 @@
+{
+  "kind": "text",
+  "name": "gemma-4-E2B-it-qat-UD-Q4_K_XL",
+  "runtime": "http",
+  "started_at": "2026-11-20T14:29:50+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 0.3333,
+    "actionable_rate": 0.3333,
+    "scored_tasks": 4,
+    "correct_rate": 0.5,
+    "p50_ms": 1553.38,
+    "p95_ms": 1590.76,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "The user wants me to act as a routing and planning model for an Android game-testing harness.\nThe current state is: \"The player should open the map.\"\nI need to choose an input action and a confidence level.\n\nSince the goal is to \"open the map,\" the most likely input action is a tap (if the map is on",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "no_json_object",
+      "latency_ms": 6435.29,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "route_none",
+      "raw": "The user wants me to determine the appropriate input action and confidence level for a game that is currently on a loading screen with no interactive elements.\n\n1.  **Analyze the game state:** The game is on a loading screen with no interactive elements.\n2.  **Determine the goal:** The goal is to ch",
+      "valid": false,
+      "actionable": false,
+      "correct": false,
+      "reason": "no_json_object",
+      "latency_ms": 8223.77,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "state_class",
+      "raw": "The user wants me to classify the state of a screen based on the visual elements described: a large 'CONTINUE' button and a small back arrow.\n\n1.  **Analyze the elements:**\n    *   **Large 'CONTINUE' button:** Suggests the user has completed a step or level and is being prompted to proceed.\n    *   ",
+      "valid": false,
+      "actionable": false,
+      "correct": null,
+      "reason": "no_json_object",
+      "latency_ms": 8085.61,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "goal_pick",
+      "raw": "{\"goal\": \"collect 10 coins\", \"reason\": \"The player currently has 4 coins, and the goal is to collect 10 coins to progress.\"}",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 1511.85,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "retry_choice",
+      "raw": "The user is asking for the appropriate recovery step in a game-testing harness scenario where the last three taps failed to produce a screen change.\n\n1.  **Analyze the situation:** The user performed actions (taps) but the expected result (screen change) did not occur.\n2.  **Evaluate options:**\n    ",
+      "valid": false,
+      "actionable": false,
+      "correct": null,
+      "reason": "no_json_object",
+      "latency_ms": 8382.48,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": null
+    },
+    {
+      "id": "json_only",
+      "raw": "The user is asking me to act as a routing and planning model for an Android game-testing harness and return a specific JSON object: `{\"ok\": true}`.\n\nThe instruction is: \"Return {\"ok\": true} and nothing else.\"\n\nI must adhere strictly to the output format requirement: \"Answer with one JSON object only",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 3172.97,
+      "error": null,
+      "reasoning_chars": 0,
+      "finish_reason": "stop"
+    }
+  ]
+}

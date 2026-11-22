@@ -1,0 +1,78 @@
+{
+  "kind": "text",
+  "name": "qwen2.5-coder-1.5b",
+  "runtime": "http",
+  "started_at": "2026-11-20T13:09:38+00:00",
+  "metrics": {
+    "tasks": 6,
+    "valid_rate": 1.0,
+    "actionable_rate": 1.0,
+    "scored_tasks": 4,
+    "correct_rate": 1.0,
+    "p50_ms": 367.63,
+    "p95_ms": 374.44,
+    "errors": 0
+  },
+  "items": [
+    {
+      "id": "route_tap",
+      "raw": "```json\n{\n  \"action\": \"tap\",\n  \"confidence\": 1\n}\n```",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 814.62,
+      "error": null
+    },
+    {
+      "id": "route_none",
+      "raw": "```json\n{\n  \"action\": \"none\",\n  \"confidence\": 0.9\n}\n```",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 705.46,
+      "error": null
+    },
+    {
+      "id": "state_class",
+      "raw": "```json\n{\n  \"state\": \"menu\",\n  \"confidence\": 1\n}\n```",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 662.64,
+      "error": null
+    },
+    {
+      "id": "goal_pick",
+      "raw": "```json\n{\n  \"goal\": \"collect 10 coins\",\n  \"reason\": \"The player has 4 coins and needs to reach level 3 to complete the tutorial.\"\n}\n```",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 1229.71,
+      "error": null
+    },
+    {
+      "id": "retry_choice",
+      "raw": "```json\n{\n  \"step\": \"backtrack\",\n  \"confidence\": 0.9\n}\n```",
+      "valid": true,
+      "actionable": true,
+      "correct": null,
+      "reason": "ok",
+      "latency_ms": 738.07,
+      "error": null
+    },
+    {
+      "id": "json_only",
+      "raw": "```json\n{\n  \"ok\": true\n}\n```",
+      "valid": true,
+      "actionable": true,
+      "correct": true,
+      "reason": "ok",
+      "latency_ms": 360.07,
+      "error": null
+    }
+  ]
+}
